@@ -3,367 +3,260 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <link rel="icon" type="image/svg+xml" href="/logo.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Presupuesto - UrcaLab</title>
+  <title>Urcalab - Software factory</title>
   <link href="/src/style.css" rel="stylesheet">
-  <style>
-    @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-        page-break-inside: avoid;
-      }
-
-      @page {
-        size: auto;
-        margin: 0.5cm;
-      }
-
-      body,
-      html {
-        margin: 0 !important;
-        padding: 0 !important;
-        background: white !important;
-        font-size: 12px !important;
-      }
-
-      .no-print {
-        display: none !important;
-      }
-
-      .max-w-4xl {
-        max-width: none !important;
-        width: 100% !important;
-        margin: 0 !important;
-        box-shadow: none !important;
-        display: flex !important;
-        flex-direction: column !important;
-      }
-
-      .mt-auto {
-        margin-top: auto !important;
-      }
-
-      /* Optimizar header */
-      header {
-        padding: 1rem !important;
-        margin-bottom: 1rem !important;
-      }
-
-      header h2 {
-        font-size: 1.5rem !important;
-        margin-bottom: 0.5rem !important;
-      }
-
-      header img {
-        height: 2rem !important;
-        margin-bottom: 0.5rem !important;
-      }
-
-      /* Optimizar secciones */
-      section {
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-        margin-bottom: 1rem !important;
-      }
-
-      section h3 {
-        font-size: 1.1rem !important;
-        margin-bottom: 0.5rem !important;
-      }
-
-      /* Optimizar tabla */
-      table {
-        font-size: 11px !important;
-      }
-
-      table th,
-      table td {
-        padding: 0.5rem !important;
-        vertical-align: top !important;
-      }
-
-      table th {
-        font-size: 10px !important;
-      }
-
-      /* Optimizar totales */
-      .w-80 {
-        width: 16rem !important;
-      }
-
-      /* Optimizar términos */
-      .grid {
-        gap: 1rem !important;
-      }
-
-      .grid-cols-2 {
-        grid-template-columns: 1fr 1fr !important;
-      }
-
-      /* Reducir padding general */
-      .p-8 {
-        padding: 1rem !important;
-      }
-
-      .p-6 {
-        padding: 0.75rem !important;
-      }
-
-      .p-4 {
-        padding: 0.5rem !important;
-      }
-
-      /* Reducir márgenes */
-      .mb-8 {
-        margin-bottom: 1rem !important;
-      }
-
-      .mb-6 {
-        margin-bottom: 0.75rem !important;
-      }
-
-      .mb-4 {
-        margin-bottom: 0.5rem !important;
-      }
-
-      .mt-8 {
-        margin-top: 1rem !important;
-      }
-
-      .mt-6 {
-        margin-top: 0.75rem !important;
-      }
-
-      .space-y-3>*+* {
-        margin-top: 0.5rem !important;
-      }
-
-      /* Optimizar texto */
-      .text-sm {
-        font-size: 10px !important;
-      }
-
-      .text-xl {
-        font-size: 1.1rem !important;
-      }
-
-      .text-2xl {
-        font-size: 1.3rem !important;
-      }
-
-      .leading-relaxed {
-        line-height: 1.4 !important;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
-<body class="bg-seasalt">
-  <!-- Controles para impresión -->
-  <div class="no-print fixed top-4 right-4 z-50">
-    <button onclick="window.print()"
-      class="bg-oxford-blue hover:bg-oxford-blue text-seasalt px-4 py-2 rounded-lg shadow-lg transition-colors">
-      🖨️ Imprimir PDF
-    </button>
-  </div>
+<body class="bg-oxford-blue text-seasalt font-sans">
+  <!-- Header -->
+  <header class="bg-oxford-blue border-b border-prussian-blue">
+    <nav class="max-w-7xl mx-auto py-4">
+      <div class="flex justify-between items-center">
+        <!-- Logo -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 bg-seasalt rounded-lg flex items-center justify-center">
+            <img src="/logo.png" alt="UrcaLab Logo" class="w-10 h-10">
+          </div>
+        </div>
 
-  <!-- Presupuesto -->
-  <div class="max-w-4xl mx-auto bg-white shadow-lg min-h-screen flex flex-col">
-    <!-- Header -->
-    <header class="bg-gradient-to-r from-oxford-blue to-prussian-blue text-seasalt p-6 mb-6">
-      <div class="flex justify-between items-start">
+        <!-- Navigation -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#servicios" class="text-seasalt hover:text-accent transition-colors">Servicios</a>
+          <a href="#sobre-nosotros" class="text-seasalt hover:text-accent transition-colors">Sobre Nosotros</a>
+          <a href="#contacto" class="text-seasalt hover:text-accent transition-colors">Contacto</a>
+        </div>
+
+        <!-- CTA Button -->
+        <button
+          class="bg-seasalt text-oxford-blue px-6 py-2 rounded-lg font-medium hover:bg-cadet-gray transition-colors">
+          Iniciar sesión
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Content -->
         <div>
-          <img src="public/logo.png" alt="UrcaLab Logo" class="h-10 mb-2">
-          <div class="text-xs text-cadet-gray space-y-0">
-            <p>📧 ivan@urcalab.com | 🌐 www.urcalab.com | 📱 +56 9 4845 4110</p>
+          <h1 class="text-4xl lg:text-6xl font-bold leading-tight mb-6">
+            El software que tu
+            <span class="text-accent">negocio</span> necesita
+          </h1>
+          <p class="text-xl text-cadet-gray leading-relaxed mb-8">
+            Creamos productos digitales que se ajustan a las necesidades de tu negocio.
+
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button
+              class="bg-accent text-seasalt px-8 py-4 rounded-lg font-semibold hover:bg-blue-600 transition-colors">
+              Hablemos
+            </button>
+            <button
+              class="border border-seasalt text-seasalt px-8 py-4 rounded-lg font-semibold hover:bg-seasalt hover:text-oxford-blue transition-colors">
+              Ver nuestros productos →
+            </button>
           </div>
         </div>
-        <div class="text-right">
-          <h2 class="text-xl font-semibold mb-2">PRESUPUESTO</h2>
-          <div class="bg-seasalt/10 rounded p-2">
-            <p class="text-xs">Nº: <span class="font-semibold">#PROY-2025-001</span> | Fecha: <span
-                class="font-semibold">22/09/2025</span> | Válido: <span class="font-semibold">22/10/2025</span></p>
-          </div>
-        </div>
-      </div>
-    </header>
 
-
-    <!-- Descripción del Proyecto -->
-    <section class="px-6 mb-4">
-      <h3 class="text-lg font-semibold text-oxford-blue mb-2">
-        Descripción del Proyecto
-      </h3>
-
-      <p class="text-oxford-blue text-sm leading-relaxed">
-        Desarrollo de aplicación móvil para <strong>Skin Derma</strong>, clínica estética especializada.
-        App con catálogo de servicios, agendamiento online con pago de reserva, compras de productos,
-        gestión de métodos de pago y plataforma web administrativa.
-      </p>
-    </section>
-
-    <!-- Servicios -->
-    <section class="px-6 mb-4">
-      <h3 class="text-lg font-semibold text-oxford-blue mb-3">
-        Servicios Incluidos
-      </h3>
-
-      <table class="w-full border-collapse text-sm">
-        <thead>
-          <tr class="bg-cadet-gray/20 border-b border-cadet-gray">
-            <th class="text-left py-2 px-3 font-semibold text-oxford-blue text-xs">Descripción</th>
-            <th class="text-center py-2 px-2 font-semibold text-oxford-blue text-xs">Cant.</th>
-            <th class="text-right py-2 px-2 font-semibold text-oxford-blue text-xs">Precio</th>
-            <th class="text-right py-2 px-3 font-semibold text-oxford-blue text-xs">Total</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="border-b border-cadet-gray/20">
-            <td class="py-2 px-3">
-              <div>
-                <p class="font-medium text-oxford-blue text-sm">Sistema de Pagos y Reservas</p>
-                <p class="text-xs text-prussian-blue">Integración Mercado Pago, gestión de reservas</p>
-              </div>
-            </td>
-            <td class="text-center py-2 px-2 font-medium text-oxford-blue text-sm">1</td>
-            <td class="text-right py-2 px-2 font-medium text-oxford-blue text-sm">6 UF</td>
-            <td class="text-right py-2 px-3 font-medium text-oxford-blue text-sm">6 UF</td>
-          </tr>
-
-          <tr class="border-b border-cadet-gray/20">
-            <td class="py-2 px-3">
-              <div>
-                <p class="font-medium text-oxford-blue text-sm">App iOS</p>
-                <p class="text-xs text-prussian-blue">Catálogo, agendamiento</p>
-              </div>
-            </td>
-            <td class="text-center py-2 px-2 font-medium text-oxford-blue text-sm">1</td>
-            <td class="text-right py-2 px-2 font-medium text-oxford-blue text-sm">5 UF</td>
-            <td class="text-right py-2 px-3 font-medium text-oxford-blue text-sm">5 UF</td>
-          </tr>
-
-          <tr class="border-b border-cadet-gray/20">
-            <td class="py-2 px-3">
-              <div>
-                <p class="font-medium text-oxford-blue text-sm">App Android</p>
-                <p class="text-xs text-prussian-blue">Catálogo, agendamiento</p>
-              </div>
-            </td>
-            <td class="text-center py-2 px-2 font-medium text-oxford-blue text-sm">1</td>
-            <td class="text-right py-2 px-2 font-medium text-oxford-blue text-sm">5 UF</td>
-            <td class="text-right py-2 px-3 font-medium text-oxford-blue text-sm">5 UF</td>
-          </tr>
-
-          <tr class="border-b border-cadet-gray/20">
-            <td class="py-2 px-3">
-              <div>
-                <p class="font-medium text-oxford-blue text-sm">Plataforma Web Administrador</p>
-                <p class="text-xs text-prussian-blue">Gestión de citas, clientes</p>
-              </div>
-            </td>
-            <td class="text-center py-2 px-2 font-medium text-oxford-blue text-sm">1</td>
-            <td class="text-right py-2 px-2 font-medium text-oxford-blue text-sm">8 UF</td>
-            <td class="text-right py-2 px-3 font-medium text-oxford-blue text-sm">8 UF</td>
-          </tr>
-
-          <tr class="border-b border-cadet-gray/20">
-            <td class="py-2 px-3">
-              <div>
-                <p class="font-medium text-oxford-blue text-sm">Diseño UI/UX</p>
-                <p class="text-xs text-prussian-blue">Interfaz móvil/web, identidad visual</p>
-              </div>
-            </td>
-            <td class="text-center py-2 px-2 font-medium text-oxford-blue text-sm">1</td>
-            <td class="text-right py-2 px-2 font-medium text-oxford-blue text-sm">4 UF</td>
-            <td class="text-right py-2 px-3 font-medium text-oxford-blue text-sm">4 UF</td>
-          </tr>
-
-          <tr class="border-b border-cadet-gray/20">
-            <td class="py-2 px-3">
-              <div>
-                <p class="font-medium text-oxford-blue text-sm">Despliegue</p>
-                <p class="text-xs text-prussian-blue">Servidores, App Store, Google Play</p>
-              </div>
-            </td>
-            <td class="text-center py-2 px-2 font-medium text-oxford-blue text-sm">1</td>
-            <td class="text-right py-2 px-2 font-medium text-oxford-blue text-sm">2 UF</td>
-            <td class="text-right py-2 px-3 font-medium text-oxford-blue text-sm">2 UF</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <!-- Totales -->
-      <div class="mt-4 flex justify-end">
-        <div class="w-64">
-          <div class="bg-cadet-gray/10 rounded p-3 space-y-1">
-            <div class="flex justify-between items-center text-sm">
-              <span class="text-prussian-blue">Subtotal (Neto):</span>
-              <span class="font-medium text-oxford-blue">30 UF</span>
-            </div>
-            <div class="flex justify-between items-center text-sm">
-              <span class="text-prussian-blue">IVA (19%):</span>
-              <span class="font-medium text-oxford-blue">5,7 UF</span>
-            </div>
-            <div class="border-t border-cadet-gray pt-1">
-              <div class="flex justify-between items-center">
-                <span class="text-lg font-semibold text-oxford-blue">Total:</span>
-                <span class="text-xl font-bold text-accent">35,7 UF</span>
-              </div>
-            </div>
+        <!-- Visual -->
+        <div class="flex justify-end">
+          <div class="w-80 h-80 bg-seasalt rounded-3xl flex items-center justify-center shadow-2xl">
+            <img src="/logo.png" alt="UrcaLab Logo" class="w-80 h-80">
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Servicios Adicionales -->
-    <section class="px-6 mb-4">
-      <h3 class="text-lg font-semibold text-oxford-blue mb-2">
-        Servicios Adicionales
-      </h3>
-
-      <div class="bg-cadet-gray/5 rounded p-3">
-        <div class="flex justify-between items-center">
-          <div>
-            <p class="font-medium text-oxford-blue text-sm">Mantenimiento mensual</p>
-            <p class="text-xs text-prussian-blue">Soporte técnico, actualizaciones, hosting</p>
-          </div>
-          <div class="text-right">
-            <p class="text-lg font-bold text-accent">1 UF + IVA / mes</p>
-            <p class="text-xs text-prussian-blue">Facturación mensual</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Términos y Condiciones -->
-    <section class="p-4 border-t border-cadet-gray/30 mt-auto">
-      <h3 class="text-lg font-semibold text-oxford-blue mb-2">
-        Términos y Condiciones
-      </h3>
-      <div class="grid grid-cols-2 gap-4">
-        <div>
-          <h4 class="font-semibold text-oxford-blue text-sm mb-1">Forma de Pago:</h4>
-          <ul class="text-xs text-prussian-blue space-y-0">
-            <li>• 50% al inicio del proyecto</li>
-            <li>• 50% al finalizar</li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-oxford-blue text-sm mb-1">Tiempo de Entrega:</h4>
-          <p class="text-xs text-prussian-blue">12-16 semanas desde la firma del contrato</p>
-        </div>
-      </div>
-      <div class="mt-3 p-2 bg-accent/10 rounded">
-        <p class="text-xs text-oxford-blue leading-tight">
-          <strong>Nota:</strong> Presupuesto válido por 30 días. Incluye hasta 3 revisiones de diseño.
-          Compatible con iOS 12+ y Android 8+. Incluye publicación en App Store y Google Play.
-          <strong>Importante:</strong> Todos los valores están expresados en UF + IVA.
+  <!-- Services Section -->
+  <section id="servicios" class="py-20 px-6 bg-prussian-blue">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">Nuestros Servicios</h2>
+        <p class="text-xl text-cadet-gray max-w-3xl mx-auto">
+          Ofrecemos soluciones tecnológicas completas para impulsar tu negocio hacia el futuro
         </p>
       </div>
-    </section>
-  </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Vatio Ads -->
+        <div class="bg-oxford-blue rounded-2xl p-8 hover:shadow-2xl transition-shadow flex flex-col justify-around">
+          <h3 class="text-2xl font-bold mb-4">Vatio Ads</h3>
+          <p class="text-cadet-gray leading-relaxed mb-6">
+            Agente de IA especializado que monitorea y optimiza automáticamente tus campañas publicitarias.
+            Maximiza el rendimiento de tus inversiones en marketing digital.
+          </p>
+          <a href="https://vatio.ai" target="_blank"
+            class="bg-accent flex items-center gap-2 justify-between text-seasalt p-4  rounded-lg font-semibold hover:bg-blue-600 transition-colors">
+            Ir a Vatio Ads
+
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+
+          </a>
+        </div>
+
+        <!-- Acompañamiento Tecnológico -->
+        <div class="bg-oxford-blue rounded-2xl p-8 hover:shadow-2xl transition-shadow flex flex-col justify-around">
+
+          <h3 class="text-2xl font-bold mb-4">Urca Link</h3>
+          <p class="text-cadet-gray leading-relaxed mb-6">
+            Software marca blanca para gestión de centros deportivos, academias, gimnasios y más.
+          </p>
+          <a href="#contacto" target="_blank"
+            class="bg-accent flex items-center gap-2 justify-between text-seasalt p-4  rounded-lg font-semibold hover:bg-blue-600 transition-colors">
+            Hablemos
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+            </svg>
+
+
+          </a>
+        </div>
+
+        <!-- Desarrollo a Medida -->
+        <div class="bg-oxford-blue rounded-2xl p-8 hover:shadow-2xl transition-shadow flex flex-col justify-around">
+
+          <h3 class="text-2xl font-bold mb-4">Urca Back</h3>
+          <p class="text-cadet-gray leading-relaxed mb-6">
+            Acompañamiento tecnológico para empresas. Un ERP simple y fácil de usar para gestiónar tu empresa.
+          </p>
+          <a href="#contacto" target="_blank"
+            class="bg-accent flex items-center gap-2 justify-between text-seasalt p-4  rounded-lg font-semibold hover:bg-blue-600 transition-colors">
+            Hablemos
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+            </svg>
+
+
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="sobre-nosotros" class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl lg:text-4xl font-bold mb-6">Sobre Urcalab</h2>
+          <p class="text-xl text-cadet-gray leading-relaxed mb-6">
+            Somos una consultora de software especializada en desarrollar productos a la medida. Nuestra experiencia nos
+            permite crear soluciones tecnológicas
+            que realmente transforman los negocios.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contacto" class="py-20 px-6 bg-prussian-blue">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">¿Listo para transformar tu negocio?</h2>
+        <p class="text-xl text-cadet-gray max-w-3xl mx-auto">
+          Agenda una consulta gratuita y descubre cómo podemos ayudarte a alcanzar tus objetivos tecnológicos
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12">
+        <!-- Contact Info -->
+        <div>
+          <h3 class="text-2xl font-bold mb-6">Información de Contacto</h3>
+          <div class="space-y-6">
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center">
+                <span class="text-xl">📧</span>
+              </div>
+              <div>
+                <p class="font-semibold">Email</p>
+                <p class="text-cadet-gray">ivan@urcalab.com</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center">
+                <span class="text-xl">📱</span>
+              </div>
+              <div>
+                <p class="font-semibold">Teléfono</p>
+                <p class="text-cadet-gray">+56 9 4845 4110</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center">
+                <span class="text-xl">🌐</span>
+              </div>
+              <div>
+                <p class="font-semibold">Website</p>
+                <p class="text-cadet-gray">www.urcalab.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="bg-oxford-blue rounded-2xl p-8">
+          <h3 class="text-2xl font-bold mb-6">Envíanos un mensaje</h3>
+          <form class="space-y-6">
+            <div>
+              <label class="block text-sm font-medium mb-2">Nombre</label>
+              <input type="text"
+                class="w-full bg-prussian-blue border border-cadet-gray rounded-lg px-4 py-3 text-seasalt focus:border-accent focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">Email</label>
+              <input type="email"
+                class="w-full bg-prussian-blue border border-cadet-gray rounded-lg px-4 py-3 text-seasalt focus:border-accent focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">Mensaje</label>
+              <textarea rows="4"
+                class="w-full bg-prussian-blue border border-cadet-gray rounded-lg px-4 py-3 text-seasalt focus:border-accent focus:outline-none"></textarea>
+            </div>
+            <button type="submit"
+              class="w-full bg-accent text-seasalt py-4 rounded-lg font-semibold hover:bg-blue-600 transition-colors">
+              Enviar Mensaje
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-oxford-blue border-t border-prussian-blue py-8 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="flex items-center space-x-3 mb-4 md:mb-0">
+          <div class="w-8 h-8 bg-seasalt rounded-lg flex items-center justify-center">
+            <img src="/logo.png" alt="UrcaLab Logo" class="w-8 h-8">
+          </div>
+
+        </div>
+        <div class="text-center md:text-right">
+          <p class="text-cadet-gray text-sm">Wolf Technology SpA © 2025</p>
+          <p class="text-cadet-gray text-sm">D-U-N-S® Number: 765376191</p>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
 
 </html>
