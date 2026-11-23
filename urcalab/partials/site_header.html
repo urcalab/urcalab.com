@@ -1,0 +1,18 @@
+<header class="border-b border-border bg-background">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+    <a href="{{base}}/" class="inline-flex items-center gap-2.5 text-ink transition hover:opacity-80" aria-label="Urcalab, inicio">
+      <img src="{{logo_href}}" alt="" class="h-8 w-8 rounded-lg" width="32" height="32" decoding="async" />
+    </a>
+    <nav class="flex items-center gap-1 sm:gap-2" aria-label="Principal">
+      <a href="{{base}}/proyectos/" class="nav-link"
+        {{#if (or (eq current_page "proyectos/index.html") (eq collection "proyectos"))}}aria-current="page"{{/if}}>Proyectos</a>
+      <a href="{{base}}/como-trabajamos/" class="nav-link hidden sm:inline-flex"
+        {{#if (eq current_page "como-trabajamos/index.html")}}aria-current="page"{{/if}}>Cómo trabajamos</a>
+      {{!-- Urcalab's own login (Rails on the apex). Each client product has its own access. --}}
+      <a href="{{origin}}/login" class="nav-link hidden md:inline-flex" data-umami-event="nav_login">Acceso clientes</a>
+      <a href="{{base}}/contacto/"
+        class="ml-1 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition hover:opacity-90"
+        data-umami-event="nav_contact">Hablemos</a>
+    </nav>
+  </div>
+</header>

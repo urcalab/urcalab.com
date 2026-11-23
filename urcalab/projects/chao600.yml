@@ -1,0 +1,38 @@
+# Chao 600 — app propia de Urcalab para iPhone que bloquea las llamadas 600 y 809 (chao600.com).
+# Ficha corta y factual: hoy solo existían el link y el texto del footer de urcalab.com.
+# TODO(ivan): completar los campos marcados; no hay tenant Wave que validar.
+slug: chao600
+name: Chao 600
+client: Urcalab (producto propio)
+# Una línea: qué es, para la tarjeta del portafolio y la portada de su página.
+tagline: "App para iPhone que bloquea las llamadas de telemarketing desde números 600 y 809."
+vertical: propio
+product: own
+status: live
+# TODO(ivan): mes de publicación en la App Store (since: AAAA-MM).
+order: 70
+# TODO(ivan): confirmar que no hay versión Android.
+platforms: [ios]
+# TODO(ivan): ¿usa algún módulo más (pagos in-app, identidad)? Hoy solo la app.
+modules:
+  - app_nativa
+keywords: [llamadas, spam, bloqueo, "600", "809", iphone, telemarketing, call blocking, llamadas molestas]
+links:
+  web: https://chao600.com
+  app_store: https://apps.apple.com/cl/app/chao-600/id6820609522
+brand:
+  # Logo e isotipo de chao600.com (repo chao600, contenido/marca/).
+  logo: logos/chao600.webp
+  icon: logos/chao600-icon.webp
+story:
+  problem: >-
+    En Chile las llamadas de telemarketing llegan desde números 600 y 809; silenciarlas una por
+    una no sirve y las listas negras manuales se quedan cortas.
+  solution: >-
+    Chao 600 es una app para iPhone que bloquea las llamadas desde números 600 y 809: se instala,
+    se activa una vez en Ajustes y las llamadas dejan de sonar.
+  # TODO(ivan): confirmar el mecanismo (extensión de bloqueo de llamadas de iOS) y el modelo (gratis / pago único / suscripción).
+  result: >-
+    Publicada en la App Store como producto propio de Urcalab.
+highlights: ["App propia en la App Store", "Bloqueo de llamadas 600 y 809"]
+screens: []

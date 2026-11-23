@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0057FF" />
+  {{> seo_meta}}
+  <title>{{seo_title}}</title>
+  <link rel="icon" href="{{favicon_href}}" type="image/png" sizes="32x32" />
+  <link rel="preconnect" href="https://pages.urcalab.com" crossorigin />
+  <link rel="stylesheet" href="{{stylesheet_href}}" />
+  <script type="application/ld+json">{{json json_ld}}</script>
+</head>
+
+<body class="bg-background text-ink antialiased">
+  {{> site_header}}
+
+  <main>
+    <section class="border-b border-border bg-gradient-to-b from-accent-softer to-background text-ink">
+      <div class="mx-auto max-w-6xl px-6 py-14 md:py-20">
+        <nav aria-label="Migas de pan" class="text-sm text-ink-muted">
+          <a href="{{base}}/proyectos/" class="underline-offset-4 hover:text-accent hover:underline">Proyectos</a>
+          <span aria-hidden="true"> / </span>
+          <span>{{name}}</span>
+        </nav>
+        <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center">
+          <div class="flex h-28 w-56 shrink-0 items-center justify-center rounded-2xl bg-plate px-6 ring-1 ring-border">
+            {{#if brand.logo_url}}
+            <img src="{{brand.logo_url}}" alt="" class="max-h-16 w-auto max-w-full object-contain" decoding="async" />
+            {{else}}
+            <span class="font-heading text-4xl font-bold text-black" aria-hidden="true">{{initials}}</span>
+            {{/if}}
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs font-medium uppercase tracking-widest text-ink-muted">
+              {{kicker}} · {{status_label}}
+            </p>
+            <h1 class="font-heading mt-2 text-4xl font-bold tracking-tight md:text-5xl">{{name}}</h1>
+            <p class="mt-2 text-lg text-ink-muted">{{client}}</p>
+          </div>
+        </div>
+        <p class="mt-8 max-w-2xl text-lg leading-relaxed">{{tagline}}</p>
+        <ul class="mt-8 flex flex-wrap gap-2" aria-label="Plataformas">
+          {{#each platform_labels}}
+          <li class="rounded-full border border-border bg-background px-3 py-1 text-xs font-medium">{{label}}</li>
+          {{/each}}
+        </ul>
+        {{#if links_list.length}}
+        <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm" aria-label="Enlaces">
+          {{#each links_list}}
+          <li>
+            <a href="{{href}}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 font-medium underline-offset-4 hover:text-accent hover:underline"
+              data-umami-event="project_link" data-umami-event-kind="{{kind}}" data-umami-event-slug="{{../slug}}">
+              {{#if is_instagram}}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="h-4 w-4 shrink-0" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="2" />
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+                <circle cx="17" cy="7" r="1.5" fill="currentColor" />
+              </svg>
+              <span>{{handle}}</span>
+              {{else}}
+              {{#if icon}}<img src="{{icon}}" alt="" class="h-4 w-4 rounded-sm bg-white/80 p-px" width="16" height="16" />{{/if}}
+              <span>{{label}}</span>
+              {{/if}}
+            </a>
+          </li>
+          {{/each}}
+        </ul>
+        {{/if}}
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:py-20">
+      <article class="max-w-2xl space-y-10">
+        <div>
+          <h2 class="font-heading text-xl font-bold text-ink">El punto de partida</h2>
+          <p class="mt-3 text-base leading-relaxed text-ink-muted">{{story.problem}}</p>
+        </div>
+        <div>
+          <h2 class="font-heading text-xl font-bold text-ink">Lo que construimos</h2>
+          <p class="mt-3 text-base leading-relaxed text-ink-muted">{{story.solution}}</p>
+        </div>
+        {{#if story.result}}
+        <div>
+          <h2 class="font-heading text-xl font-bold text-ink">Dónde está hoy</h2>
+          <p class="mt-3 text-base leading-relaxed text-ink-muted">{{story.result}}</p>
+        </div>
+        {{/if}}
+        {{#if testimonial.quote}}
+        <figure class="rounded-2xl border border-border bg-surface p-6">
+          <blockquote class="font-heading text-lg text-ink">“{{testimonial.quote}}”</blockquote>
+          {{#if testimonial.author}}<figcaption class="mt-3 text-sm text-ink-muted">— {{testimonial.author}}</figcaption>{{/if}}
+        </figure>
+        {{/if}}
+        {{#if screens_urls.length}}
+        <div>
+          <h2 class="font-heading text-xl font-bold text-ink">Pantallas</h2>
+          <p class="mt-2 text-sm text-ink-muted">Con datos de demostración y modo privacidad: nombres y cifras difuminados.</p>
+          <ul class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {{#each screens_urls}}
+            <li class="overflow-hidden rounded-2xl border border-border bg-surface">
+              <img src="{{this}}" alt="Pantalla de {{../name}}" class="aspect-[9/19] w-full object-cover object-top"
+                loading="lazy" decoding="async" />
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+        {{/if}}
+      </article>
+
+      <aside class="space-y-10">
+        {{#if highlights.length}}
+        <div>
+          <h2 class="text-xs font-medium uppercase tracking-widest text-ink-muted">Destacados</h2>
+          <ul class="mt-3 space-y-2">
+            {{#each highlights}}
+            <li class="flex items-start gap-2 text-sm text-ink">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>{{this}}
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+        {{/if}}
+        {{#if modules_detail.length}}
+        <div>
+          <h2 class="text-xs font-medium uppercase tracking-widest text-ink-muted">Qué incluye</h2>
+          <ul class="mt-3 flex flex-wrap gap-1.5">
+            {{#each modules_detail}}
+            <li class="chip-sm">{{name}}</li>
+            {{/each}}
+          </ul>
+        </div>
+        {{/if}}
+        <dl class="grid grid-cols-2 gap-x-4 gap-y-4 text-sm">
+          <div><dt class="text-xs uppercase tracking-widest text-ink-muted">Vertical</dt><dd class="mt-1 text-ink">{{vertical_label}}</dd></div>
+          <div><dt class="text-xs uppercase tracking-widest text-ink-muted">Producto</dt><dd class="mt-1 text-ink">{{product_label}}</dd></div>
+          <div><dt class="text-xs uppercase tracking-widest text-ink-muted">Estado</dt><dd class="mt-1 inline-flex items-center gap-1.5 text-ink"><span class="status-dot status-{{status}}" aria-hidden="true"></span>{{status_label}}</dd></div>
+          <div><dt class="text-xs uppercase tracking-widest text-ink-muted">Plataformas</dt><dd class="mt-1 text-ink">{{platforms_text}}</dd></div>
+          {{#if since_label}}
+          <div><dt class="text-xs uppercase tracking-widest text-ink-muted">Desde</dt><dd class="mt-1 text-ink">{{since_label}}</dd></div>
+          {{/if}}
+        </dl>
+      </aside>
+    </section>
+
+    <section class="border-t border-border bg-surface">
+      <div class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between">
+        <div class="max-w-xl">
+          <h2 class="font-heading text-2xl font-bold tracking-tight text-ink">¿Quieres algo así para tu negocio?</h2>
+          <p class="mt-2 text-ink-muted">Cuéntanos qué necesitas. Te decimos qué ya existe, qué sería nuevo y cuánto tarda.</p>
+        </div>
+        <a href="{{contact_url}}"
+          class="rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-fg transition hover:opacity-90"
+          data-umami-event="project_contact" data-umami-event-slug="{{slug}}">Hablemos</a>
+      </div>
+    </section>
+
+    {{#if others.length}}
+    <section class="border-t border-border">
+      <div class="mx-auto max-w-6xl px-6 py-16">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <h2 class="font-heading text-2xl font-bold tracking-tight text-ink">Otros proyectos</h2>
+          <a href="{{base}}/proyectos/" class="text-sm font-medium text-accent hover:underline">Ver todos los proyectos →</a>
+        </div>
+        <ul class="mt-8 grid gap-6 md:grid-cols-3">
+          {{#each others}}
+          {{> project_card from="project"}}
+          {{/each}}
+        </ul>
+      </div>
+    </section>
+    {{/if}}
+  </main>
+
+  {{> site_footer}}
+
+  <script type="module" src="{{script_href}}"></script>
+</body>
+
+</html>

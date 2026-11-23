@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0057FF" />
+  {{> seo_meta seo_title="Urcalab — tu negocio, atendido por IA" seo_description="Urcalab construye y opera agentes de IA que venden, agendan y cobran por WhatsApp, en tu web y en tu app. Si tu negocio no tiene sistema, el agente viene con uno. Y si lo necesitas, también tu app con tu marca." og_image=page_meta.home.og_image canonical_url=page_meta.home.canonical_url og_type="website"}}
+  <title>Urcalab — tu negocio, atendido por IA</title>
+  <link rel="icon" href="./brand/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://pages.urcalab.com" crossorigin />
+  <link rel="preload" href="./fonts/courier-prime-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/work-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/urcalab/main.css" />
+  <script type="application/ld+json">{{json organization_json_ld}}</script>
+</head>
+
+<body class="bg-background text-ink antialiased" data-page="home" data-redirect-clientes="{{base}}/proyectos/"
+  data-redirect-contacto="{{base}}/contacto/">
+  {{> site_header}}
+
+  <main>
+    <!-- Hero -->
+    <section class="border-b border-border bg-gradient-to-b from-accent-softer to-background">
+      <div class="mx-auto max-w-6xl px-6 py-20 text-center md:py-28">
+        <p class="text-sm font-medium uppercase tracking-widest text-ink-muted">Agentes de IA para empresas</p>
+        <h1 class="font-heading mx-auto mt-4 max-w-3xl text-4xl font-bold tracking-tight text-ink md:text-5xl">
+          Tu negocio, atendido por IA
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
+          Construimos y operamos agentes de IA que venden, agendan y cobran por WhatsApp. Si tu negocio no tiene
+          sistema, el agente viene con uno y lo manejas desde <strong class="font-medium text-ink">tu propio
+          WhatsApp</strong>. Y si lo necesitas, también tu app.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <a href="{{base}}/contacto/"
+            class="rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-fg transition hover:opacity-90"
+            data-umami-event="hero_contact">Hablemos</a>
+          <a href="#proyectos"
+            class="rounded-full border border-border bg-background px-6 py-3 text-sm font-medium text-ink transition hover:border-ink hover:bg-surface"
+            data-umami-event="hero_projects">Ver proyectos</a>
+        </div>
+        <p class="mt-10 text-sm text-ink-muted">WhatsApp · Instagram · tu web · tu app</p>
+      </div>
+    </section>
+
+    <!-- Qué hacemos -->
+    <section class="mx-auto max-w-6xl px-6 py-20">
+      <div class="max-w-2xl">
+        <h2 class="font-heading text-2xl font-bold tracking-tight text-ink">Qué hacemos</h2>
+        <p class="mt-3 text-ink-muted">
+          Un agente que conoce tu negocio y hace el trabajo, sobre plataformas propias que ya están en producción, con
+          la operación incluida.
+        </p>
+      </div>
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <li class="rounded-2xl border border-border bg-surface p-6">
+          <h3 class="font-heading font-bold text-ink">Hace el trabajo, no solo responde</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            Vende, reserva, cobra y hace seguimiento con las reglas de tu negocio, también de noche y los fines de
+            semana. Cuando no sabe algo, le pregunta a tu equipo por WhatsApp.
+          </p>
+        </li>
+        <li class="rounded-2xl border border-border bg-surface p-6">
+          <h3 class="font-heading font-bold text-ink">Con tu sistema, o con el nuestro</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            Si ya tienes un sistema, el agente se conecta a él. Si no, viene con uno: productos, pedidos, agenda y
+            cobros, que manejas mandándole un mensaje.
+          </p>
+        </li>
+        <li class="rounded-2xl border border-border bg-surface p-6">
+          <h3 class="font-heading font-bold text-ink">Lo operamos contigo</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            Miramos las conversaciones y corregimos lo que falla. Cada error que reporta tu equipo se vuelve una
+            prueba: un cambio que rompe algo que funcionaba no llega a tus clientes.
+          </p>
+        </li>
+      </ul>
+      <div class="mt-6 rounded-2xl border border-border bg-background p-6 shadow-sm md:flex md:items-center md:justify-between md:gap-8">
+        <div class="max-w-2xl">
+          <h3 class="font-heading font-bold text-ink">¿Tu negocio vive de clientes recurrentes?</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            También publicamos tu app con tu marca en App Store y Google Play, conectada al mismo agente: agenda,
+            planes, pagos y la cuenta de cada persona.
+          </p>
+        </div>
+        <a href="{{base}}/proyectos/" class="mt-4 inline-block shrink-0 text-sm font-medium text-accent hover:underline md:mt-0"
+          data-umami-event="home_apps_projects">Ver apps publicadas →</a>
+      </div>
+      <p class="mt-8 text-sm text-ink-muted">
+        Productos propios:
+        <a href="https://urcafit.com" class="font-medium text-ink underline-offset-4 hover:text-accent hover:underline"
+          data-umami-event="product_open" data-umami-event-name="Urcafit">Urcafit</a> para gimnasios y estudios ·
+        <a href="https://vatio.ai" class="font-medium text-ink underline-offset-4 hover:text-accent hover:underline"
+          data-umami-event="product_open" data-umami-event-name="Vatio">Vatio</a>, la plataforma de nuestros agentes.
+      </p>
+    </section>
+
+    <!-- Portafolio -->
+    <section id="proyectos" class="border-y border-border bg-surface">
+      <div class="mx-auto max-w-6xl px-6 py-20">
+        <div class="max-w-2xl">
+          <h2 class="font-heading text-2xl font-bold tracking-tight text-ink">Proyectos</h2>
+          <p class="mt-3 text-ink-muted">
+            Agentes y apps que construimos y operamos. Cada uno tiene su página con la historia completa.
+          </p>
+        </div>
+        <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {{#each proyectos}}
+          {{> project_card from="home"}}
+          {{/each}}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Cómo trabajamos -->
+    <section class="mx-auto max-w-6xl px-6 py-20">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl">
+          <h2 class="font-heading text-2xl font-bold tracking-tight text-ink">Cómo trabajamos</h2>
+          <p class="mt-3 text-ink-muted">Cuatro pasos con tiempos reales. Sin sorpresas.</p>
+        </div>
+        <a href="{{base}}/como-trabajamos/" class="text-sm font-medium text-accent hover:underline">Ver el proceso completo →</a>
+      </div>
+      <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {{#each steps}}
+        <li class="rounded-2xl border border-border bg-surface p-6">
+          <p class="font-heading text-sm font-bold text-accent">{{n}} · {{time}}</p>
+          <h3 class="font-heading mt-2 font-bold text-ink">{{title}}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{text}}</p>
+        </li>
+        {{/each}}
+      </ol>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="border-t border-border bg-surface">
+      <div class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between">
+        <div class="max-w-xl">
+          <h2 class="font-heading text-2xl font-bold tracking-tight text-ink">Cuéntanos tu proyecto</h2>
+          <p class="mt-2 text-ink-muted">
+            Te respondemos a la brevedad con qué haría el agente en tu negocio, qué ya existe y cuánto tarda.
+          </p>
+        </div>
+        <a href="{{base}}/contacto/"
+          class="rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-fg transition hover:opacity-90"
+          data-umami-event="home_contact">Escribirnos</a>
+      </div>
+    </section>
+  </main>
+
+  {{> site_footer}}
+
+  <script type="module" src="/urcalab/site.js"></script>
+</body>
+
+</html>

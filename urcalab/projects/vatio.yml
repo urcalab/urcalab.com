@@ -1,0 +1,46 @@
+# Vatio — plataforma de agentes de IA de Urcalab (vatio.ai): donde Urcalab construye y opera los agentes de sus clientes.
+# El tenant Wave `vatio` solo cobra sus suscripciones: por eso agente_ia / agente_whatsapp van
+# como excepciones (son el producto, no un flag de ese tenant).
+slug: vatio
+name: Vatio
+client: Urcalab (producto propio)
+# Una línea: qué es, para la tarjeta del portafolio y la portada de su página.
+tagline: "Nuestra plataforma de agentes de IA: con ella construimos y operamos los agentes de nuestros clientes, por WhatsApp, Instagram, la web y sus apps."
+tenant: vatio
+vertical: saas
+product: vatio
+status: live
+# TODO(ivan): mes de lanzamiento de Vatio (since: AAAA-MM).
+order: 60
+platforms: [web, whatsapp]
+modules:
+  - agente_ia
+  - agente_whatsapp
+  - api
+  - identidad
+  - suscripciones
+  - cobro_recurrente
+  - crm
+flag_exceptions:
+  agente_ia: Es el producto; el tenant `vatio` en Wave solo cobra las suscripciones.
+  agente_whatsapp: Es el producto; el tenant `vatio` en Wave solo cobra las suscripciones.
+keywords: [agentes, inteligencia artificial, ia, chatbot, whatsapp, saas, llm, automatización, atención al cliente, asistente]
+links:
+  web: https://vatio.ai
+brand:
+  # Iso y wordmark de Vatio (vatio/site/src/components/Logo.astro: Fugaz One en #293858).
+  logo: logos/vatio.webp
+  icon: logos/vatio.svg
+story:
+  problem: >-
+    Los negocios con clientes recurrentes responden las mismas preguntas todos los días por
+    WhatsApp y dentro de la app, y nadie las contesta de noche ni el fin de semana.
+  solution: >-
+    Vatio es la plataforma de agentes de IA de Urcalab: un agente por negocio, con herramientas
+    conectadas a su sistema (o a Wave, cuando no tiene uno), un inbox para su equipo, pruebas que
+    corren antes de cada cambio y canales de WhatsApp, Instagram, web y apps.
+  result: >-
+    Integrado en Wave (widget y API de agente) y en producción en Girls Lab. Es la plataforma con
+    que Urcalab construye y opera los agentes de todos sus clientes.
+highlights: ["Agente en WhatsApp, Instagram, la web y la app", "Herramientas conectadas al negocio", "Pruebas antes de cada cambio"]
+screens: []

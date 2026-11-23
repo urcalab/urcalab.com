@@ -1,0 +1,261 @@
+# Módulos de la plataforma Wave. Solo datos (desde 2026-10-25 no hay páginas /modulos/): los
+# nombres salen como texto en "Qué incluye" de cada /proyectos/<slug>/ y en proyectos/knowledge.md
+# (la base del agente "Pregúntale a Urcalab"). Un ítem por módulo, agrupados por pack.
+#
+#   slug          estable: lo que listan projects/*.yml en `modules`
+#   name / blurb  copy público, una línea; `short` (opcional): nombre corto
+#   synonyms      otras palabras para lo mismo ("clínica" → "servicios"); van a knowledge.md
+#   feature_flag  clave de FeatureSet o SystemConfiguration que lo representa en
+#                 backend/config/tenants/<slug>/config.yml; una lista significa "basta con una";
+#                 null cuando el módulo no tiene flag (siempre está). Lo cruza
+#                 scripts/validate-projects.mjs: un proyecto con tenant Wave que lista un módulo
+#                 cuyo flag está apagado produce un aviso en el build.
+#   pack          core | fitness | community | commerce (plan 01)
+
+# --- core -------------------------------------------------------------------------------
+
+- slug: identidad
+  name: Identidad y acceso
+  short: Identidad
+  blurb: Login sin contraseña con código por email y magic links; roles de admin, operador, coach y cliente.
+  synonyms: [login, otp, magic link, acceso, cuenta, registro, roles, usuarios, sesion]
+  feature_flag: null
+  pack: core
+
+- slug: app_nativa
+  name: App iOS y Android
+  blurb: App publicada en App Store y Google Play con la marca del cliente, sobre un núcleo nativo compartido (Hotwire Native).
+  synonyms: [ios, android, app store, google play, app movil, tiendas, apple, nativa, iphone]
+  feature_flag: mobile_app_enabled
+  pack: core
+
+- slug: push
+  name: Notificaciones push
+  short: Push
+  blurb: Avisos en el teléfono por reservas, cupos liberados, anuncios y vencimientos de plan.
+  synonyms: [notificaciones, avisos, alertas, apns, fcm, recordatorios]
+  feature_flag: mobile_app_enabled
+  pack: core
+
+- slug: pagos
+  name: Pagos en línea
+  short: Pagos
+  blurb: Checkout con Mercado Pago, transferencia o pago en el local; el operador registra pagos presenciales.
+  synonyms: [mercado pago, transferencia, checkout, cobro, pago, getnet, tarjeta, webpay, caja]
+  feature_flag: null
+  pack: core
+
+- slug: anuncios
+  name: Anuncios
+  blurb: Comunicados a toda la comunidad desde el panel, con push opcional y fecha de expiración.
+  synonyms: [comunicados, noticias, avisos, novedades, mensajes]
+  feature_flag: announcements_enabled
+  pack: core
+
+- slug: email_marketing
+  name: Email marketing
+  blurb: Campañas y correos segmentados a socias y clientes desde el mismo panel.
+  synonyms: [newsletter, campañas, correos, mailing, email, marketing]
+  feature_flag: email_marketing_enabled
+  pack: core
+
+- slug: crm
+  name: CRM
+  blurb: Empresas y contactos, historial y seguimiento comercial dentro del panel del operador.
+  synonyms: [clientes, empresas, contactos, seguimiento, ventas, pipeline, comercial]
+  feature_flag: crm_enabled
+  pack: core
+
+- slug: leads
+  name: Captura de leads
+  short: Leads
+  blurb: Formularios de contacto protegidos con Turnstile que llegan al panel como leads con su origen.
+  synonyms: [formulario, contacto, prospectos, turnstile, captacion, cotizacion]
+  feature_flag: leads_enabled
+  pack: core
+
+- slug: landing
+  name: Landing y páginas públicas
+  short: Landing y páginas
+  blurb: Portada pública con la marca del cliente — próximas clases o catálogo — y páginas editables desde el panel.
+  synonyms: [sitio web, pagina web, portada, home, cms, seo, landing page]
+  feature_flag: null
+  pack: core
+
+- slug: beneficios
+  name: Beneficios
+  blurb: Descuentos y perks de marcas aliadas para socias y miembras, visibles en la app.
+  synonyms: [perks, descuentos, alianzas, cupones, marcas aliadas]
+  feature_flag: benefits_enabled
+  pack: core
+
+- slug: agente_ia
+  name: Agente de IA en la app
+  short: Agente de IA
+  blurb: Un agente de Vatio dentro de la app responde dudas y usa las herramientas del negocio (agenda, planes, reservas).
+  synonyms: [chatbot, inteligencia artificial, ia, asistente, vatio, chat, llm]
+  feature_flag: vatio_widget_enabled
+  pack: core
+
+- slug: agente_whatsapp
+  name: Agente de WhatsApp
+  short: Agente WhatsApp
+  blurb: El mismo agente atiende por WhatsApp — seguimiento de clases de prueba, recordatorios y respuestas — con plantillas aprobadas por Meta.
+  synonyms: [whatsapp, mensajes, seguimiento, plantillas, meta, wsp]
+  feature_flag: vatio_widget_enabled
+  pack: core
+
+- slug: api
+  name: API e integraciones
+  short: API
+  blurb: API HTTP por tenant para integraciones, exportaciones y automatizaciones, con registro de cada cambio.
+  synonyms: [integracion, webhook, exportar, datos, automatizacion, json, api key]
+  feature_flag: null
+  pack: core
+
+- slug: super_admin
+  name: Multi-tenant y Super Admin
+  short: Multi-tenant
+  blurb: Una plataforma, muchas marcas — cada cliente con su dominio, su tema y sus módulos, administrados desde un solo lugar.
+  synonyms: [multi tenant, whitelabel, marca blanca, plataforma, saas, dominio propio, tema]
+  feature_flag: null
+  pack: core
+
+# --- fitness ----------------------------------------------------------------------------
+
+- slug: agenda
+  name: Agenda y reservas
+  short: Agenda
+  blurb: Calendario de clases y sesiones con cupos, reservas desde la app y agenda del operador por sala.
+  synonyms: [reservas, clases, calendario, horario, cupos, sesiones, inscripcion, booking, sala]
+  feature_flag: null
+  pack: fitness
+
+- slug: planes
+  name: Planes y membresías
+  short: Planes
+  blurb: Planes por sesiones o ilimitados, vigencia, renovación y venta desde la app.
+  synonyms: [membresia, mensualidad, pack de clases, plan, sesiones, vigencia, suscripcion]
+  feature_flag: store_plans_enabled
+  pack: fitness
+
+- slug: servicios
+  name: Servicios reservables
+  short: Servicios
+  blurb: Sesiones individuales, terapias o evaluaciones que se compran y agendan desde la app o la web.
+  synonyms: [sesion 1:1, terapia, consulta, evaluacion, kinesiologia, hora, clinica, psicologia]
+  feature_flag: store_services_enabled
+  pack: fitness
+
+- slug: personalizado
+  name: Autoagendado 1:1 y semipersonalizado
+  short: Autoagendado 1:1
+  blurb: La socia elige su hora con su coach dentro de los tramos abiertos para su plan (1:1 o de a tres).
+  synonyms: [personal trainer, entrenamiento personalizado, 1 a 1, semi personalizado, autoagendado, coach]
+  feature_flag: personalized_self_booking_enabled
+  pack: fitness
+
+- slug: congelamientos
+  name: Congelamientos
+  blurb: Pausa del plan por días hábiles o calendario, con tope anual y nueva fecha de término automática.
+  synonyms: [congelar, pausa, vacaciones, suspension, freeze]
+  feature_flag: null
+  pack: fitness
+
+- slug: lista_espera
+  name: Lista de espera
+  blurb: Cuando una clase se llena, la socia se anota y entra sola si se libera un cupo.
+  synonyms: [waitlist, cupo liberado, clase llena, espera]
+  feature_flag: null
+  pack: fitness
+
+- slug: coaches
+  name: Coaches y agenda de staff
+  short: Coaches
+  blurb: Perfil y agenda por coach, asistencia y evaluación de cada clase desde la app.
+  synonyms: [profesores, instructores, entrenadores, staff, asistencia, kinesiologo, equipo]
+  feature_flag: coaches_enabled
+  pack: fitness
+
+- slug: convenios
+  name: Convenios con empresas
+  short: Convenios
+  blurb: Descuentos por convenio aplicados automáticamente a los planes de las personas inscritas.
+  synonyms: [empresas, descuento corporativo, convenio, alianza, corporativo]
+  feature_flag: client_agreements_enabled
+  pack: fitness
+
+- slug: rachas
+  name: Rachas de actividad
+  short: Rachas
+  blurb: Semanas seguidas entrenando, visibles en la app para motivar la constancia.
+  synonyms: [streak, constancia, motivacion, gamificacion, habito]
+  feature_flag: activity_streak_enabled
+  pack: fitness
+
+- slug: horarios_fijos
+  name: Horarios fijos semanales
+  short: Horarios fijos
+  blurb: Un horario recurrente por persona; las reservas de la semana se crean solas.
+  synonyms: [asignaciones, horario fijo, cupo fijo, recurrente, semanal]
+  feature_flag: assignments_enabled
+  pack: fitness
+
+- slug: importacion_fitco
+  name: Importación desde Fitco
+  short: Importación Fitco
+  blurb: Migración de socias, planes y reservas desde Fitco para partir sin planillas.
+  synonyms: [fitco, migracion, importar, cambio de software, traspaso]
+  feature_flag: fitco_tenant_enabled
+  pack: fitness
+
+# --- community --------------------------------------------------------------------------
+
+- slug: suscripciones
+  name: Suscripciones recurrentes
+  short: Suscripciones
+  blurb: Cobro mensual automático con Mercado Pago o Flow y niveles de acceso al contenido.
+  synonyms: [suscripcion, membresia mensual, cobro recurrente, niveles, acceso, recurrente, comunidad]
+  feature_flag: store_subscriptions_enabled
+  pack: community
+
+- slug: eventos
+  name: Eventos
+  blurb: Encuentros con fecha, cupos e inscripción desde la app.
+  synonyms: [talleres, encuentros, actividades, inscripcion, charlas, agenda de eventos]
+  feature_flag: events_enabled
+  pack: community
+
+- slug: videos
+  name: Biblioteca de videos
+  short: Videos
+  blurb: Cápsulas y clases grabadas, organizadas por categoría y reservadas a quien tiene acceso.
+  synonyms: [capsulas, video, contenido, clases grabadas, on demand, biblioteca]
+  feature_flag: video_library_enabled
+  pack: community
+
+- slug: familias
+  name: Familias y niños
+  short: Familias
+  blurb: Una cuenta con hijos o familiares a cargo — datos, inscripciones y reservas por cada integrante.
+  synonyms: [hijos, niños, familia, grupo familiar, apoderado, mamas]
+  feature_flag: [families_enabled, children_enabled]
+  pack: community
+
+# --- commerce ---------------------------------------------------------------------------
+
+- slug: tienda
+  name: Tienda de productos
+  short: Tienda
+  blurb: Catálogo con fotos y videos, carrito, despacho y pago en línea.
+  synonyms: [ecommerce, productos, carrito, envios, despacho, catalogo, comprar, tienda online]
+  feature_flag: store_products_enabled
+  pack: commerce
+
+- slug: cobro_recurrente
+  name: Cobro recurrente con Flow
+  short: Cobro recurrente
+  blurb: Tarjeta guardada en Flow y cargo automático cada mes a personas o empresas.
+  synonyms: [flow, tarjeta, cargo automatico, facturacion, billing, saas, mensual]
+  feature_flag: null
+  pack: commerce

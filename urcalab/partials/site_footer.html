@@ -1,0 +1,44 @@
+<footer class="border-t border-border bg-surface">
+  <div class="mx-auto max-w-6xl px-6 py-12">
+    <div class="grid gap-10 text-sm sm:grid-cols-3">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-widest text-ink-muted">Urcalab</p>
+        <ul class="mt-3 space-y-2">
+          <li><a href="{{base}}/" class="text-ink transition hover:text-accent">Inicio</a></li>
+          <li><a href="{{base}}/proyectos/" class="text-ink transition hover:text-accent">Proyectos</a></li>
+          <li><a href="{{base}}/como-trabajamos/" class="text-ink transition hover:text-accent">Cómo trabajamos</a></li>
+          <li><a href="{{base}}/contacto/" class="text-ink transition hover:text-accent">Contacto</a></li>
+          <li><a href="{{origin}}/login" class="text-ink transition hover:text-accent">Acceso clientes</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs font-medium uppercase tracking-widest text-ink-muted">Proyectos</p>
+        <ul class="mt-3 space-y-2">
+          {{#each proyectos}}
+          <li><a href="{{url}}" class="text-ink transition hover:text-accent">{{name}}</a></li>
+          {{/each}}
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs font-medium uppercase tracking-widest text-ink-muted">Productos</p>
+        <ul class="mt-3 space-y-2">
+          {{#each products}}
+          <li>
+            <a href="{{url}}" class="font-medium text-ink transition hover:text-accent" {{#if external}}target="_blank" rel="noopener noreferrer"{{/if}}>{{name}}</a>
+            <span class="text-ink-muted"> — {{kicker}}</span>
+          </li>
+          {{/each}}
+          <li class="pt-2 text-ink-muted">
+            <a href="https://chao600.com" target="_blank" rel="noopener noreferrer" class="text-ink transition hover:text-accent">chao600.com</a>
+            ·
+            <a href="https://apps.apple.com/cl/app/chao-600/id6820609522" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-ink transition hover:text-accent" aria-label="Chao 600 en la App Store">
+              <img src="{{icons.apple}}" alt="" class="h-4 w-4" width="16" height="16" />App Store
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-10 text-center font-heading text-sm font-bold text-ink">&copy; Urcalab 2024–{{year}}</p>
+  </div>
+</footer>

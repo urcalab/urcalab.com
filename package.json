@@ -1,18 +1,26 @@
 {
-  "name": "urcalab",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:apex": "node apex/scripts/dev.mjs",
+    "prebuild": "node scripts/validate-projects.mjs",
     "build": "vite build",
-    "preview": "vite preview"
+    "validate": "node scripts/validate-projects.mjs",
+    "preview": "vite preview",
+    "deploy:apex": "node apex/scripts/deploy.mjs",
+    "deploy:apex:urcalab": "node apex/scripts/deploy.mjs urcalab",
+    "apex:write-wrangler": "node apex/scripts/write-wrangler.mjs",
+    "apex:purge": "node apex/scripts/purge.mjs"
   },
   "devDependencies": {
-    "vite": "^7.1.7"
+    "@tailwindcss/vite": "^4.1.7",
+    "handlebars": "^4.7.9",
+    "js-yaml": "^4.3.2",
+    "sharp": "^0.34.2",
+    "tailwindcss": "^4.1.7",
+    "vite": "^5.4.21",
+    "wrangler": "^4.69.0"
   },
-  "dependencies": {
-    "@tailwindcss/vite": "^4.1.13",
-    "tailwindcss": "^4.1.13"
-  }
+  "name": "urcalab-com"
 }

@@ -1,0 +1,49 @@
+# Tribu de Mamás — comunidad de madres (Concón y Viña del Mar). Solo datos públicos.
+slug: tribudemamas
+name: Tribu de Mamás
+client: Tribu de Mamás
+# Una línea: qué es, para la tarjeta del portafolio y la portada de su página.
+tagline: "App de membresía para una comunidad de madres: suscripción, eventos, cápsulas y beneficios."
+tenant: tribudemamas
+vertical: comunidad
+product: wave
+status: live
+# TODO(ivan): mes de salida a producción (since: AAAA-MM).
+order: 30
+platforms: [ios, android, web]
+modules:
+  - identidad
+  - app_nativa
+  - push
+  - pagos
+  - landing
+  - suscripciones
+  - beneficios
+  - eventos
+  - anuncios
+  - videos
+  - familias
+keywords: [comunidad, mamás, maternidad, membresía, concón, viña del mar, cápsulas, eventos, perks, niños, crianza]
+links:
+  web: https://tribudemamas.urcalab.com
+  app_store: https://apps.apple.com/cl/app/tribu-de-mam%C3%A1s/id6794151930
+  play: https://play.google.com/store/apps/details?id=com.urcalab.tribudemamas
+  instagram: https://instagram.com/tribu.de.mamas
+brand:
+  logo: logos/tribudemamas.webp
+  icon: logos/tribudemamas-icon.webp
+story:
+  problem: >-
+    Una comunidad de madres quería cobrar una membresía mensual y entregar a cambio contenido,
+    encuentros y beneficios, sin depender de grupos de WhatsApp ni de planillas para saber quién
+    está al día.
+  solution: >-
+    App con su identidad — tipografías propias y ornamentos florales — sobre Wave: suscripción
+    recurrente con Mercado Pago, eventos con inscripción, biblioteca de cápsulas, beneficios de
+    marcas aliadas y perfil con hijos.
+  # TODO(ivan): resultado público o aprobado por el cliente (sin cifras de miembras ni ingresos).
+  result: ""
+highlights: ["Suscripción mensual", "Eventos y cápsulas", "App en tiendas"]
+# Panel con el tema real y personas sembradas, modo privacidad (capture-screens.mjs --login).
+# Sin pantallas de contenido: mostrarían clases, eventos o productos inventados como si fueran suyos.
+screens: [screens/tribudemamas/operador-socias.webp]

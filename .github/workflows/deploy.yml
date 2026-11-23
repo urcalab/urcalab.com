@@ -1,0 +1,121 @@
+name: Deploy urcalab.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-urcalab-site
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # A stalled cache download waits 10 minutes by default before giving up;
+      # give up sooner and run npm ci without it.
+      SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        env:
+          VITE_TURNSTILE_SITE_KEY: ${{ secrets.VITE_TURNSTILE_SITE_KEY }}
+        run: npm run build
+
+      # The Cloudflare token lives in 1Password (Urcalab › Cloudflare), read with the deploy service
+      # account like deploy.yml does: rotating it there is enough, no repo secret to keep in sync.
+      - name: Install 1Password CLI
+        uses: 1password/install-cli-action@v1
+
+      - name: Load Cloudflare credentials from 1Password
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+        run: |
+          set -euo pipefail
+          token="$(op read 'op://Urcalab/Cloudflare/CLOUDFLARE_API_TOKEN')"
+          account="$(op read 'op://Urcalab/Cloudflare/CLOUDFLARE_ACCOUNT_ID')"
+          echo "::add-mask::$token"
+          echo "::add-mask::$account"
+          {
+            echo "CLOUDFLARE_API_TOKEN=$token"
+            echo "CLOUDFLARE_ACCOUNT_ID=$account"
+          } >> "$GITHUB_ENV"
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ env.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=urcalab-site --branch=main
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+      # HTML is cached on apex Workers; purge so new Pages content is visible without redeploying Workers.
+      - name: Purge apex Workers Cache
+        env:
+          APEX_CACHE_PURGE_TOKEN: ${{ secrets.APEX_CACHE_PURGE_TOKEN }}
+        run: npm run apex:purge
+
+      - name: Send deploy notification via Mailgun
+        # Success or failure, not a cancelled run (as before, when it was its own job).
+        if: success() || failure()
+        working-directory: .
+        continue-on-error: true
+        env:
+          MAILGUN_API_KEY: ${{ secrets.MAILGUN_API_KEY }}
+          MAILGUN_DOMAIN: ${{ secrets.MAILGUN_DOMAIN }}
+          DEPLOY_NOTIFY_EMAIL: ${{ secrets.DEPLOY_NOTIFY_EMAIL }}
+          CONCLUSION: ${{ job.status }}
+          HEAD_BRANCH: ${{ github.ref_name }}
+          HEAD_SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REPOSITORY: ${{ github.repository }}
+          DEPLOY_LABEL: urcalab.com
+        run: |
+          set -euo pipefail
+
+          if [ -z "${MAILGUN_API_KEY}" ] || [ -z "${MAILGUN_DOMAIN}" ] || [ -z "${DEPLOY_NOTIFY_EMAIL}" ]; then
+            echo "Missing Mailgun notification secrets. Skipping email." >&2
+            exit 1
+          fi
+
+          if [ "${CONCLUSION}" = "success" ]; then
+            subject="Wave ${DEPLOY_LABEL} deploy succeeded (${HEAD_BRANCH})"
+            status="succeeded"
+          else
+            subject="Wave ${DEPLOY_LABEL} deploy failed (${HEAD_BRANCH})"
+            status="failed"
+          fi
+
+          body="Deploy ${status} for ${REPOSITORY} — ${DEPLOY_LABEL}.
+
+          Branch: ${HEAD_BRANCH}
+          Commit: ${HEAD_SHA}
+          Conclusion: ${CONCLUSION}
+
+          Workflow run: ${RUN_URL}"
+
+          curl --silent --show-error --fail \
+            --user "api:${MAILGUN_API_KEY}" \
+            "https://api.mailgun.net/v3/${MAILGUN_DOMAIN}/messages" \
+            --form "from=Wave Deploy <deploy@${MAILGUN_DOMAIN}>" \
+            --form "to=${DEPLOY_NOTIFY_EMAIL}" \
+            --form "subject=${subject}" \
+            --form "text=${body}"

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0057FF" />
+  {{> seo_meta seo_title="Proyectos — Urcalab" seo_description="Los proyectos de Urcalab: apps iOS y Android con marca propia para gimnasios, comunidades, centros de salud y tiendas, y nuestros productos Vatio, Wave y Chao 600." og_image=page_meta.proyectos.og_image canonical_url=page_meta.proyectos.canonical_url og_type="website"}}
+  <title>Proyectos — Urcalab</title>
+  <script type="application/ld+json">{{json breadcrumbs_json_ld.proyectos}}</script>
+  <link rel="icon" href="../brand/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../brand/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://pages.urcalab.com" crossorigin />
+  <link rel="preload" href="../fonts/courier-prime-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/work-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/urcalab/main.css" />
+</head>
+
+<body class="bg-background text-ink antialiased">
+  {{> site_header}}
+
+  <main>
+    <section class="border-b border-border bg-gradient-to-b from-accent-softer to-background">
+      <div class="mx-auto max-w-6xl px-6 py-14 md:py-20">
+        <p class="text-sm font-medium uppercase tracking-widest text-ink-muted">Proyectos</p>
+        <h1 class="font-heading mt-4 max-w-3xl text-4xl font-bold tracking-tight text-ink md:text-5xl">
+          Lo que hemos construido
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
+          Apps con la marca de cada cliente y productos propios, todos en producción sobre la misma plataforma.
+          Abre uno para ver el caso completo: el punto de partida, lo que construimos y dónde está hoy.
+        </p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-6 py-14 md:py-20" aria-labelledby="proyectos-heading">
+      <h2 id="proyectos-heading" class="sr-only">Todos los proyectos</h2>
+      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {{#each proyectos}}
+        {{> project_card from="proyectos"}}
+        {{/each}}
+      </ul>
+    </section>
+
+    <section class="border-t border-border bg-surface">
+      <div class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between">
+        <div class="max-w-xl">
+          <h2 class="font-heading text-2xl font-bold tracking-tight text-ink">¿Tu negocio se parece a alguno?</h2>
+          <p class="mt-2 text-ink-muted">
+            Cuéntanos qué necesitas. Te decimos qué ya existe, qué sería desarrollo nuevo y cuánto tarda.
+          </p>
+        </div>
+        <a href="{{base}}/contacto/?source=urcalab_proyectos"
+          class="rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-fg transition hover:opacity-90"
+          data-umami-event="projects_contact">Hablemos</a>
+      </div>
+    </section>
+  </main>
+
+  {{> site_footer}}
+
+  <script type="module" src="/urcalab/site.js"></script>
+</body>
+
+</html>

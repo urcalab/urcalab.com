@@ -1,0 +1,43 @@
+# Centro del Duelo Bosques — acompañamiento en duelo con tienda de recursos terapéuticos.
+# Solo datos públicos.
+slug: centrodelduelobosques
+name: Centro del Duelo Bosques
+client: Centro del Duelo Bosques
+# Una línea: qué es, para la tarjeta del portafolio y la portada de su página.
+tagline: "Tienda en línea y agenda de terapias para un centro de acompañamiento en duelo."
+tenant: centrodelduelobosques
+vertical: salud
+product: wave
+status: live
+# TODO(ivan): mes de salida a producción (since: AAAA-MM).
+order: 40
+platforms: [web]
+modules:
+  - identidad
+  - pagos
+  - landing
+  - tienda
+  - servicios
+  - agenda
+keywords: [duelo, psicología, acompañamiento, tienda, productos terapéuticos, envíos, terapia, talleres, bienestar, ecommerce, regalos, libros]
+links:
+  web: https://centrodelduelobosques.cl
+  instagram: https://instagram.com/centrodelduelobosques
+brand:
+  logo: logos/centrodelduelobosques.webp
+  icon: logos/centrodelduelobosques-icon.webp
+story:
+  problem: >-
+    Un centro de acompañamiento en duelo vendía sus recursos terapéuticos — cajas, duelarios,
+    libros, aromaterapia — y agendaba terapias por Instagram y WhatsApp, sin tienda ni sitio
+    propio.
+  solution: >-
+    Sitio en Cloudflare Pages con el catálogo generado en cada build desde Wave, carrito de
+    invitado y pago en línea; servicios reservables y agenda en el mismo dominio, sin app nativa.
+  result: >-
+    centrodelduelobosques.cl reúne landing, tienda con despacho y reserva de terapias en un solo
+    dominio, indexable y con pago en línea.
+highlights: ["Tienda con despacho", "Landing estática con catálogo", "Terapias reservables"]
+# Panel con el tema real y personas sembradas, modo privacidad (capture-screens.mjs --login).
+# Sin pantallas de contenido: mostrarían clases, eventos o productos inventados como si fueran suyos.
+screens: [screens/centrodelduelobosques/operador-socias.webp]

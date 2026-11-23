@@ -1,0 +1,60 @@
+# Casa Mandala — demo sobre Urcafit para la propuesta (Concón). Es un tenant de demostración
+# con el catálogo público del centro; no es un cliente en producción. Solo datos públicos.
+slug: casamandala
+name: Casa Mandala
+client: Casa Mandala, Concón
+# Una línea: qué es, para la tarjeta del portafolio y la portada de su página.
+tagline: "Demo para un centro de pilates y yoga en Concón, con su catálogo real de clases y planes."
+tenant: casamandala
+vertical: fitness
+product: urcafit
+status: demo
+order: 50
+platforms: [ios, android, web]
+modules:
+  - identidad
+  - app_nativa
+  - push
+  - pagos
+  - landing
+  - agenda
+  - planes
+  - servicios
+  - congelamientos
+  - lista_espera
+  - coaches
+  - convenios
+  - rachas
+  - beneficios
+  - anuncios
+  - email_marketing
+  - importacion_fitco
+flag_exceptions:
+  importacion_fitco: Viene de Fitco como Girls Lab; la importación es parte de la propuesta, el flag se enciende al migrar.
+keywords: [pilates, yoga, reformer, matwork, kinesiología, terapias, concón, movimiento consciente, estudio, planes flex]
+# TODO(ivan): ¿enlazar la demo (casamandala.urcafit.com)? Tiene datos de prueba; por ahora solo lo público.
+links:
+  web: https://www.casamandala.cl
+  instagram: https://www.instagram.com/casamandala.cl
+brand:
+  logo: logos/casamandala.webp
+story:
+  problem: >-
+    Centro de Pilates, Yoga y terapias en Concón, desde 2014, con 45 tramos semanales y más de 50
+    planes fijos y Flex por disciplina y duración, publicados en su web.
+  solution: >-
+    Demo sobre Urcafit con su catálogo real cargado desde la web pública — salas, servicios,
+    horario y planes — y la misma app de agenda, planes y recordatorios de vencimiento que usa
+    Girls Lab.
+  result: >-
+    Demo lista para la propuesta: tenant creado por API desde el catálogo público en horas, sin
+    desarrollo a medida.
+highlights: ["Demo con catálogo real", "Creado por API en horas", "Pilates, Yoga y terapias"]
+# Rails local con datos sembrados y modo privacidad (capture-screens.mjs --login, pages/AGENTS.md).
+screens:
+  - screens/casamandala/app-home.webp
+  - screens/casamandala/agenda.webp
+  - screens/casamandala/reserva.webp
+  - screens/casamandala/operador-agenda.webp
+  - screens/casamandala/operador-socias.webp
+  - screens/casamandala/coach-clase.webp

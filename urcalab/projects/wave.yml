@@ -1,0 +1,56 @@
+# Wave Training Studio — centro de salud (rehabilitación y fuerza). El tenant se llama `wave`
+# como la plataforma; en el sitio siempre va con su nombre completo. Solo datos públicos.
+slug: wave
+name: Wave Training Studio
+client: Wave Training Studio
+# Una línea: qué es, para la tarjeta del portafolio y la portada de su página.
+tagline: "App de un centro de rehabilitación y entrenamiento: sesiones con horario fijo, planes y convenios."
+tenant: wave
+vertical: salud
+product: urcafit
+status: live
+# TODO(ivan): mes de salida a producción (since: AAAA-MM).
+order: 20
+platforms: [ios, android, web]
+modules:
+  - identidad
+  - app_nativa
+  - push
+  - pagos
+  - landing
+  - agenda
+  - planes
+  - servicios
+  - congelamientos
+  - horarios_fijos
+  - coaches
+  - convenios
+  - rachas
+  - familias
+  - beneficios
+  - anuncios
+keywords: [centro de salud, rehabilitación, kinesiología, entrenamiento de fuerza, personalizado, sesiones, clínica, pacientes, lesiones]
+links:
+  web: https://wave.urcalab.com
+  app_store: https://apps.apple.com/cl/app/wave-training-studio/id6740097755
+  play: https://play.google.com/store/apps/details?id=com.urcalab.wave&hl=es_CL
+  instagram: https://instagram.com/wave.training.studio
+brand:
+  # Letras en azul marino #0B142B: el original es blanco sobre ese azul.
+  logo: logos/wave.webp
+  icon: logos/wave-icon.webp
+story:
+  problem: >-
+    Un centro de salud de rehabilitación y entrenamiento de fuerza personalizado necesitaba que sus
+    pacientes reservaran sesiones, pagaran sus planes y siguieran su proceso sin planillas ni
+    cadenas de WhatsApp.
+  solution: >-
+    App con su marca en App Store y Google Play: agenda de sesiones con horarios fijos semanales,
+    planes, convenios con empresas, grupo familiar y beneficios; el equipo opera el centro desde la
+    misma app con su propia vista de staff.
+  # TODO(ivan): resultado público o aprobado por el cliente (sin cifras de pacientes ni ingresos).
+  result: ""
+highlights: ["App en tiendas", "Horarios fijos semanales", "Vista de staff y coaches"]
+# Panel con el tema real y personas sembradas, modo privacidad (capture-screens.mjs --login).
+# Sin pantallas de contenido: mostrarían clases, eventos o productos inventados como si fueran suyos.
+screens: [screens/wave/operador-socias.webp]
