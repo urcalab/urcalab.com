@@ -29,11 +29,6 @@ npm run build        # dist/ (runs validate first)
 
 Needs the repo secrets `OP_SERVICE_ACCOUNT_TOKEN` (reads Cloudflare's token from 1Password, item Urcalab › Cloudflare), `VITE_TURNSTILE_SITE_KEY` and `APEX_CACHE_PURGE_TOKEN`; the Mailgun ones are optional (`continue-on-error`).
 
-## Cutover from Wave (not done yet)
+## Moved from Wave (2026-11-27)
 
-The site still runs from `wave/pages/urcalab` through the Pages project `wave-pages` (`pages.urcalab.com`). **Do not delete it from Wave until this site is live**: a Pages deploy from Wave without `urcalab/` would take `urcalab.com` down.
-
-1. Create the Pages project `urcalab-site` (Cloudflare → Workers & Pages, direct upload, production branch `main`). Git integration off. If you want another name or a custom domain (instead of `urcalab-site.pages.dev`), change `--project-name` in `deploy.yml`, `DEFAULT_PAGES_ORIGIN` / `DEFAULT_PAGES_PUBLIC_ORIGIN` in `apex/scripts/list-apexes.mjs`, `assetsOrigin` in `collections.config.js` and the `preconnect` links in `urcalab/**/*.html`.
-2. Push this branch (`wave-landing`) to `github.com/urcalab/urcalab.com`, replacing `main` (the old site stays in history), add the secrets above, and run `Deploy urcalab.com`. Check `https://urcalab-site.pages.dev/urcalab/`.
-3. Run `Deploy apex Worker (urcalab.com)` manually: it points `urcalab.com` at the new Pages project. Check `urcalab.com`, `/proyectos/`, `/contacto/` (the form posts to Rails `/leads`) and the chat.
-4. In Wave: delete `pages/urcalab/`, `pages/plugins/emit-urcalab-knowledge.js`, its entries in `pages/vite.config.ts` and `pages/collections.config.js`, `deploy:apex:urcalab` in `pages/package.json`, and the Urcalab sections of `pages/README.md`, `pages/AGENTS.md` and `docs/`.
+The site used to be `wave/pages/urcalab`, served from the Pages project `wave-pages`. Since 2026-11-27 it is this repo, deployed to the Pages project `urcalab-site`, and the apex Worker `urcalab-apex` points `urcalab.com` at it (previous Worker version: `fe8bb951`). The cache purge token is in 1Password (Urcalab › Cloudflare › `APEX_CACHE_PURGE_TOKEN`) and in this repo's secrets.
