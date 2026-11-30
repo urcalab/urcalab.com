@@ -27,7 +27,7 @@ const PRODUCTS = ["urcafit", "wave", "vatio", "custom", "own"]
 export default {
   urcalab: {
     origin: "https://urcalab.com",
-    assetsOrigin: "https://urcalab-site.pages.dev",
+    assetsOrigin: "https://urcalab-com.pages.dev",
     pages: [
       "index.html",
       "proyectos/index.html",

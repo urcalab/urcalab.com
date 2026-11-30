@@ -6,8 +6,8 @@ import { existsSync, readdirSync, statSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { pathToFileURL } from "node:url"
 
-const DEFAULT_PAGES_ORIGIN = "https://urcalab-site.pages.dev"
-const DEFAULT_PAGES_PUBLIC_ORIGIN = "https://urcalab-site.pages.dev"
+const DEFAULT_PAGES_ORIGIN = "https://urcalab-com.pages.dev"
+const DEFAULT_PAGES_PUBLIC_ORIGIN = "https://urcalab-com.pages.dev"
 const FIXED_ROUTE_SUFFIXES = ["/favicon.ico", "/robots.txt", "/sitemap.xml", "/__apex_cache_purge"]
 
 /**

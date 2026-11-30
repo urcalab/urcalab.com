@@ -17,7 +17,8 @@
 
 const PURGE_PATH = "/__apex_cache_purge"
 const CACHE_TAG = "pages-apex"
-const HTML_CACHE_CONTROL = "public, max-age=86400"
+// Short: Cloudflare Pages builds each push to main on its own and nothing purges this cache after it.
+const HTML_CACHE_CONTROL = "public, max-age=300"
 
 /** Apex root SEO files → basename under Pages /{slug}/ */
 const APEX_SEO_FILES = {

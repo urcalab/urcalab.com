@@ -3,7 +3,7 @@ export default {
   host: "urcalab.com",
   zone: "urcalab.com",
   // Static site paths served from Pages (emit-static-collections + Vite entries); none of them
-  // exists in Rails routes. Adding a prefix needs a manual run of deploy-apex.yml so the Worker
+  // exists in Rails routes. Adding a prefix needs `npm run deploy:apex` (README) so the Worker
   // gets the new routes; everything else (/leads, /login, /operator, /api, /assets) stays on Rails.
   // /modulos and /soluciones have no pages since 2026-10-25, nor /acceso since 2026-10-28 ("Acceso
   // clientes" goes straight to /login), but they stay routed to Pages, so the `redirects` below

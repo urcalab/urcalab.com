@@ -16,19 +16,26 @@ npm run build        # dist/ (runs validate first)
 - `urcalab/index.html`, `proyectos/`, `contacto/`, `como-trabajamos/`, `teleprompter/`: pages. `urcalab/present.js`: presenter for the collections (labels, cards, OG images, JSON-LD). `urcalab/modules.yml` and `urcalab/projects/<slug>.yml`: the data. `collections.config.js`: schema.
 - `urcalab/site.js` is the only JS entry (Umami, the "Pregúntale a Urcalab" chat, contact form).
 - The project close-out checklists live in the second brain (`~/urcalab/brain/playbooks/cerrar-proyecto.md`, `agregar-proyecto-al-portafolio.md`).
-- Tenant cross-check: `scripts/validate-projects.mjs` reads `~/urcalab/wave/backend/config/tenants` (or `WAVE_BACKEND_DIR`) to warn when a project lists a module whose flag is off for its tenant. In CI there is no Wave checkout, so only the schema runs.
-- Screenshots (`urcalab/screens/`) are captured from a local Wave with `wave/pages/scripts/capture-screens.mjs`; copy the results here.
+- Tenant cross-check: `scripts/validate-projects.mjs` reads `~/urcalab/wave/backend/config/tenants` (or `WAVE_BACKEND_DIR`) to warn when a project lists a module whose flag is off for its tenant. In Cloudflare's build there is no Wave checkout, so only the schema runs.
+- Screenshots (`urcalab/screens/`) are captured from a local Wave with `scripts/capture-screens.mjs` of the `urcafit.com` repo; copy the results here.
 - The Vatio agent's knowledge entry `proyectos` comes from `dist/urcalab/proyectos/knowledge.md` (copy it to `wave/agents/urcalab/kb/proyectos.md`).
 
-## Deploy (GitHub Actions)
+## Deploy (Cloudflare Pages, connected to this repo)
 
-| Workflow | When | What |
-|----------|------|------|
-| `.github/workflows/deploy.yml` | push to `main` | `npm run build`, `wrangler pages deploy dist --project-name=urcalab-site`, purge the apex cache |
-| `.github/workflows/deploy-apex.yml` | manual | deploy the `urcalab-apex` Worker (routes, prefixes, redirects in `urcalab/apex.config.js`) and purge |
+| Piece | What it does |
+|-------|--------------|
+| Pages project `urcalab-com` | Connected to this repo through the Cloudflare GitHub app: every push to `main` runs `npm run build` and publishes `dist/` at `urcalab-com.pages.dev/urcalab/…`. Other branches get preview URLs. No GitHub Actions, no repo secrets. `VITE_TURNSTILE_SITE_KEY` (public) is a variable of the Pages project. |
+| Worker `urcalab-apex` | Routes `urcalab.com/` and the prefixes in `urcalab/apex.config.js` to the Pages project. HTML is cached 5 minutes, so a deploy shows up within that. |
 
-Needs the repo secrets `OP_SERVICE_ACCOUNT_TOKEN` (reads Cloudflare's token from 1Password, item Urcalab › Cloudflare), `VITE_TURNSTILE_SITE_KEY` and `APEX_CACHE_PURGE_TOKEN`; the Mailgun ones are optional (`continue-on-error`).
+The Worker is deployed by hand, only when its code or routes change (a new prefix or redirect in `apex.config.js`):
+
+```bash
+export CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=…   # 1Password › Urcalab › Cloudflare
+npm run deploy:apex
+```
+
+`npm run apex:purge` (with `APEX_CACHE_PURGE_TOKEN` from the same item) drops the cached HTML at once instead of waiting the 5 minutes.
 
 ## Moved from Wave (2026-11-27)
 
-The site used to be `wave/pages/urcalab`, served from the Pages project `wave-pages`. Since 2026-11-27 it is this repo, deployed to the Pages project `urcalab-site`, and the apex Worker `urcalab-apex` points `urcalab.com` at it (previous Worker version: `fe8bb951`). The cache purge token is in 1Password (Urcalab › Cloudflare › `APEX_CACHE_PURGE_TOKEN`) and in this repo's secrets.
+The site used to be `wave/pages/urcalab`, served from the Pages project `wave-pages`. Since 2026-11-27 it is this repo; since 2026-11-30 Cloudflare builds it (Pages project `urcalab-com`, which replaced the direct-upload project `urcalab-site` and its GitHub Actions deploy).
