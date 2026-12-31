@@ -1,6 +1,6 @@
 # urcalab.com
 
-The static Urcalab site: landing, portfolio (`/proyectos/<slug>/`, one page per project), "Cómo trabajamos", contact form, Open Teleprompter. Vite + Handlebars, built to static HTML, served from Cloudflare Pages behind the `urcalab-apex` Worker (`urcalab.com/…`). Everything else on `urcalab.com` (`/leads`, `/login`, `/operator`, `/api`, `/assets`) stays on Wave's Rails.
+The static Urcalab site: landing, portfolio (`/proyectos/<slug>/`, one page per project), "Cómo trabajamos", contact form, Open Teleprompter. Vite + Handlebars, built to static HTML, served from Cloudflare Pages behind the `urcalab-apex` Worker (`urcalab.com/…`). Urcalab's app lives on `app.urcalab.com` (Wave's Rails). `urcalab.com` passes to it only what is not the site's: `/leads` (the contact form), payment webhooks and `/api` answer there, and the app's old page links redirect to `app.urcalab.com`.
 
 Moved here from `wave/pages/urcalab` (2026-11-23). The build output was checked against the one Wave produced: same pages, same `knowledge.md`, same redirects.
 
