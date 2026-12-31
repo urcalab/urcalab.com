@@ -25,9 +25,9 @@ npm run build        # dist/ (runs validate first)
 | Piece | What it does |
 |-------|--------------|
 | Pages project `urcalab-com` | Connected to this repo through the Cloudflare GitHub app: every push to `main` runs `npm run build` and publishes `dist/` at `urcalab-com.pages.dev/urcalab/…`. Other branches get preview URLs. No GitHub Actions, no repo secrets. `VITE_TURNSTILE_SITE_KEY` (public) is a variable of the Pages project. |
-| Worker `urcalab-apex` | Routes `urcalab.com/` and the prefixes in `urcalab/apex.config.js` to the Pages project. HTML is cached 5 minutes, so a deploy shows up within that. |
+| Worker `urcalab-apex` | Runs on `urcalab.com/*`: serves `/` and the prefixes in `urcalab/apex.config.js` from the Pages project, with or without a query string (`?utm_source=…`, `?fbclid=…`), and passes everything else to Rails. HTML is cached 5 minutes, so a deploy shows up within that. |
 
-The Worker is deployed by hand, only when its code or routes change (a new prefix or redirect in `apex.config.js`):
+The Worker is deployed by hand, only when its code or config changes (a new prefix or redirect in `apex.config.js`):
 
 ```bash
 export CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=…   # 1Password › Urcalab › Cloudflare
