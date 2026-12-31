@@ -8,8 +8,8 @@
         {{#if (or (eq current_page "proyectos/index.html") (eq collection "proyectos"))}}aria-current="page"{{/if}}>Proyectos</a>
       <a href="{{base}}/como-trabajamos/" class="nav-link hidden sm:inline-flex"
         {{#if (eq current_page "como-trabajamos/index.html")}}aria-current="page"{{/if}}>Cómo trabajamos</a>
-      {{!-- Urcalab's own login (Rails on the apex). Each client product has its own access. --}}
-      <a href="{{origin}}/login" class="nav-link hidden md:inline-flex" data-umami-event="nav_login">Acceso clientes</a>
+      {{!-- Urcalab's own login (the app, on app.urcalab.com). Each client product has its own access. --}}
+      <a href="https://app.urcalab.com/login" class="nav-link hidden md:inline-flex" data-umami-event="nav_login">Acceso clientes</a>
       <a href="{{base}}/contacto/"
         class="ml-1 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition hover:opacity-90"
         data-umami-event="nav_contact">Hablemos</a>

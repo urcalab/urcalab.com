@@ -4,16 +4,19 @@
  * (asset URLs absolutized, CSS inlined, internal /{slug}/… links rewritten to apex).
  *
  * One Cloudflare Worker script per apex domain so Workers Cache can key on path
- * without hostname collisions. Enable cache in wrangler (`cache.enabled`); HTML
- * responses use Cache-Control + Cache-Tag. Pages CI purges via POST /__apex_cache_purge.
+ * without hostname collisions. The default entrypoint is an uncached gateway: it hands
+ * the landing's own paths to the `Landing` entrypoint (cached; HTML uses Cache-Control +
+ * Cache-Tag, purged via POST /__apex_cache_purge) and passes every other request to Rails.
  *
  * Config via env (set per Worker in wrangler):
  *   APEX_HOST, LANDING_SLUG, PAGES_PREFIXES, PAGES_ORIGIN, PAGES_PUBLIC_ORIGIN
  *   APEX_CACHE_PURGE_TOKEN (secret)
  *
- * Only paths listed in that Worker's wrangler routes hit this script; everything
- * else on the apex zone goes to Rails.
+ * The route is `<host>/*`: Cloudflare matches routes against the whole URL, so an exact
+ * `<host>/` misses `/?utm_source=…` and `/?fbclid=…`, and those visits landed on Rails.
  */
+
+import { WorkerEntrypoint } from "cloudflare:workers"
 
 const PURGE_PATH = "/__apex_cache_purge"
 const CACHE_TAG = "pages-apex"
@@ -413,68 +416,72 @@ async function handlePurge(request, env, ctx) {
   })
 }
 
-export default {
-  /**
-   * @param {Request} request
-   * @param {{
-   *   PAGES_ORIGIN: string,
-   *   PAGES_PUBLIC_ORIGIN: string,
-   *   APEX_HOST?: string,
-   *   LANDING_SLUG?: string,
-   *   PAGES_PREFIXES?: string,
-   *   APEX_CACHE_PURGE_TOKEN?: string
-   * }} env
-   * @param {ExecutionContext} ctx
-   */
-  async fetch(request, env, ctx) {
+/**
+ * @param {URL} url
+ * @param {HostLanding} landing
+ */
+function belongsToLanding(url, landing) {
+  if (url.host !== landing.host) return false
+  if (url.pathname === PURGE_PATH || url.pathname === "/favicon.ico") return true
+
+  return pagesPathForApexPathname(url.pathname, landing) !== null
+}
+
+/**
+ * The same request without its query string, which the static pages never read (the browser keeps
+ * it in the address bar for Umami), so every campaign link shares one cached page.
+ *
+ * @param {Request} request
+ * @param {URL} url
+ */
+function landingRequest(request, url) {
+  const target = new URL(url.pathname, url.origin)
+  const headers = new Headers(request.headers)
+  if (url.pathname !== PURGE_PATH) headers.delete("Authorization")
+
+  return new Request(target, { method: request.method, headers, redirect: "manual" })
+}
+
+/**
+ * @param {Request} request
+ * @param {{ PAGES_ORIGIN: string, PAGES_PUBLIC_ORIGIN: string, APEX_CACHE_PURGE_TOKEN?: string }} env
+ * @param {ExecutionContext} ctx
+ * @param {HostLanding} landing
+ */
+async function serveLanding(request, env, ctx, landing) {
+  const { pathname } = new URL(request.url)
+
+  if (pathname === PURGE_PATH) return handlePurge(request, env, ctx)
+  if (pathname === "/favicon.ico") return redirectFavicon(env, landing)
+
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method Not Allowed", {
+      status: 405,
+      headers: { "Cache-Control": "no-store" }
+    })
+  }
+
+  const pagesPath = pagesPathForApexPathname(pathname, landing)
+  if (!pagesPath) {
+    return new Response("Not Found", {
+      status: 404,
+      headers: { "Cache-Control": "no-store" }
+    })
+  }
+
+  const response = await servePagesPath(request, env, landing, pagesPath)
+  if (request.method === "HEAD") {
+    return new Response(null, { status: response.status, headers: response.headers })
+  }
+
+  return response
+}
+
+export class Landing extends WorkerEntrypoint {
+  /** @param {Request} request */
+  async fetch(request) {
     try {
-      const url = new URL(request.url)
-      const landing = landingFromEnv(env)
-
-      if (!landing) {
-        return new Response("Apex Worker misconfigured", {
-          status: 500,
-          headers: { "Cache-Control": "no-store" }
-        })
-      }
-
-      if (url.host !== landing.host) {
-        return new Response("Not Found", {
-          status: 404,
-          headers: { "Cache-Control": "no-store" }
-        })
-      }
-
-      if (url.pathname === PURGE_PATH) {
-        return handlePurge(request, env, ctx)
-      }
-
-      if (url.pathname === "/favicon.ico") {
-        return redirectFavicon(env, landing)
-      }
-
-      if (request.method !== "GET" && request.method !== "HEAD") {
-        return new Response("Method Not Allowed", {
-          status: 405,
-          headers: { "Cache-Control": "no-store" }
-        })
-      }
-
-      const pagesPath = pagesPathForApexPathname(url.pathname, landing)
-      if (!pagesPath) {
-        return new Response("Not Found", {
-          status: 404,
-          headers: { "Cache-Control": "no-store" }
-        })
-      }
-
-      if (request.method === "HEAD") {
-        const getRequest = new Request(request.url, { method: "GET", headers: request.headers })
-        const response = await servePagesPath(getRequest, env, landing, pagesPath)
-        return new Response(null, { status: response.status, headers: response.headers })
-      }
-
-      return await servePagesPath(request, env, landing, pagesPath)
+      return await serveLanding(request, this.env, this.ctx, landingFromEnv(this.env))
     } catch (error) {
       console.error("apex landings error", error instanceof Error ? error.message : String(error))
       return new Response("Bad Gateway", {
@@ -482,5 +489,22 @@ export default {
         headers: { "Cache-Control": "no-store" }
       })
     }
+  }
+}
+
+export default {
+  /**
+   * @param {Request} request
+   * @param {{ APEX_HOST?: string, LANDING_SLUG?: string, PAGES_PREFIXES?: string }} env
+   * @param {ExecutionContext} ctx
+   */
+  async fetch(request, env, ctx) {
+    ctx.passThroughOnException()
+
+    const url = new URL(request.url)
+    const landing = landingFromEnv(env)
+    if (!landing || !belongsToLanding(url, landing)) return fetch(request)
+
+    return ctx.exports.Landing.fetch(landingRequest(request, url))
   }
 }

@@ -8,7 +8,6 @@ import { pathToFileURL } from "node:url"
 
 const DEFAULT_PAGES_ORIGIN = "https://urcalab-com.pages.dev"
 const DEFAULT_PAGES_PUBLIC_ORIGIN = "https://urcalab-com.pages.dev"
-const FIXED_ROUTE_SUFFIXES = ["/favicon.ico", "/robots.txt", "/sitemap.xml", "/__apex_cache_purge"]
 
 /**
  * @typedef {{
@@ -128,18 +127,7 @@ function normalizeRedirects(slug, value) {
  * @param {ApexLanding} landing
  */
 export function wranglerRoutesFor(landing) {
-  const routes = [{ pattern: `${landing.host}/`, zone_name: landing.zone }]
-
-  for (const suffix of FIXED_ROUTE_SUFFIXES) {
-    routes.push({ pattern: `${landing.host}${suffix}`, zone_name: landing.zone })
-  }
-
-  for (const prefix of landing.pagesPrefixes) {
-    if (prefix === "/") continue
-    routes.push({ pattern: `${landing.host}${prefix}*`, zone_name: landing.zone })
-  }
-
-  return routes
+  return [{ pattern: `${landing.host}/*`, zone_name: landing.zone }]
 }
 
 /**
@@ -156,6 +144,10 @@ export function wranglerConfigFor(landing) {
     },
     cache: {
       enabled: true
+    },
+    exports: {
+      default: { type: "worker", cache: { enabled: false } },
+      Landing: { type: "worker", cache: { enabled: true } }
     },
     vars: {
       APEX_HOST: landing.host,
