@@ -248,7 +248,6 @@ export default async function present({ collections, base, origin, assetsOrigin 
       links,
       tagline,
       whatsapp_url: whatsappUrl(`Hola, vi el caso de ${project.name} en urcalab.com y quiero ver una demo para mi negocio.`),
-      contact_url: `${base}/contacto/?source=urcalab_proyecto_${project.slug.replaceAll("-", "_")}&rubro=${project.vertical}`,
       url,
       path: `/proyectos/${project.slug}/`,
       canonical_url: canonicalUrl,
@@ -333,7 +332,7 @@ export default async function present({ collections, base, origin, assetsOrigin 
     home: whatsappUrl("Hola, tengo un negocio y quiero ver una demo de Urcalab con mi marca."),
     pricing: whatsappUrl("Hola, vi los precios en urcalab.com y quiero pedir una demo para mi negocio."),
     process: whatsappUrl("Hola, quiero partir con una demo de mi negocio en Urcalab."),
-    contact: whatsappUrl("Hola, quiero pedir una demo de Urcalab para mi negocio.")
+    teleprompter: whatsappUrl("Hola, tengo una pregunta sobre Open Teleprompter.")
   }
 
   const teleprompter = {
@@ -358,13 +357,6 @@ export default async function present({ collections, base, origin, assetsOrigin 
       title: "Clientes en producción",
       og_title: "Clientes y proyectos — Urcalab",
       subtitle: "Gimnasios, estudios, centros de salud, salones y comunidades con su propia marca"
-    },
-    {
-      key: "contacto",
-      path: "/contacto/",
-      title: "Pide tu demo por WhatsApp",
-      og_title: "Pedir demo — Urcalab",
-      subtitle: "En horas ves tu negocio cargado con tus horarios y precios reales"
     },
     {
       key: "como_trabajamos",
@@ -450,7 +442,6 @@ export default async function present({ collections, base, origin, assetsOrigin 
       faq_json_ld: faqJsonLd,
       breadcrumbs_json_ld: {
         proyectos: breadcrumbs(origin, [["Inicio", "/"], ["Proyectos", "/proyectos/"]]),
-        contacto: breadcrumbs(origin, [["Inicio", "/"], ["Pedir demo", "/contacto/"]]),
         como_trabajamos: breadcrumbs(origin, [["Inicio", "/"], ["Cómo trabajo", "/como-trabajamos/"]]),
         teleprompter: breadcrumbs(origin, [["Inicio", "/"], ["Open Teleprompter", "/teleprompter/"]]),
         teleprompter_privacidad: breadcrumbs(origin, [

@@ -2,7 +2,7 @@
  * Emit dist/urcalab/proyectos/knowledge.md: the portfolio (projects/*.yml + modules.yml) as one
  * Markdown file, the knowledge source for the "Pregúntale a Urcalab" Vatio agent (plan 03 §4.5)
  * and a plain-text view of /proyectos/ for crawlers. Served at https://urcalab.com/proyectos/knowledge.md.
- * Links only to pages that exist (projects, contacto, como-trabajamos); modules are plain text.
+ * Links only to pages that exist (projects, como-trabajamos); modules are plain text.
  */
 
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
@@ -26,7 +26,7 @@ export function buildUrcalabKnowledge(siteDir) {
   const lines = [
     "# Urcalab: proyectos y módulos",
     "",
-    `Generado desde pages/urcalab/projects/*.yml y modules.yml. Contacto: ${ORIGIN}/contacto/ · Cómo trabajamos: ${ORIGIN}/como-trabajamos/`,
+    `Generado desde pages/urcalab/projects/*.yml y modules.yml. Contacto: WhatsApp https://wa.me/56964593572 · Cómo trabajamos: ${ORIGIN}/como-trabajamos/`,
     "",
     "## Proyectos",
     ""

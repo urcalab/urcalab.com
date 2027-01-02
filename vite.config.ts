@@ -27,7 +27,6 @@ export default defineConfig({
         // urcalab/proyectos/show.html is a template for emit-static-collections (not an entry),
         // (a template, not a Vite entry).
         urcalabProyectos: resolve(__dirname, "urcalab/proyectos/index.html"),
-        urcalabContacto: resolve(__dirname, "urcalab/contacto/index.html"),
         urcalabComoTrabajamos: resolve(__dirname, "urcalab/como-trabajamos/index.html"),
         urcalabTeleprompter: resolve(__dirname, "urcalab/teleprompter/index.html"),
         urcalabTeleprompterPrivacidad: resolve(__dirname, "urcalab/teleprompter/privacidad/index.html")

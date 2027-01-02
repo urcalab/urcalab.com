@@ -31,7 +31,6 @@ export default {
     pages: [
       "index.html",
       "proyectos/index.html",
-      "contacto/index.html",
       "como-trabajamos/index.html",
       "teleprompter/index.html",
       "teleprompter/privacidad/index.html",

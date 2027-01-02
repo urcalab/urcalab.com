@@ -1,13 +1,12 @@
 /**
  * Vatio sales chat widget of workspace `urcalab`.
  * The publishable key (`vatpub_`) is accepted on https://urcalab.com, so auto-loading runs on the
- * apex host on main commercial pages. Clicking `[data-open-chat]` loads it immediately and opens
- * the launcher when available.
+ * apex host on main commercial pages.
  */
 
 const WORKSPACE = "urcalab"
 const PUBLISHABLE_KEY = "vatpub_115cf532fa9b2cc2646cdb94a70e9bbbfcc113fc0fa9bb03"
-const AUTO_PATHS = ["/", "/proyectos/", "/contacto/", "/como-trabajamos/"]
+const AUTO_PATHS = ["/", "/proyectos/", "/como-trabajamos/"]
 
 export function scheduleAsk() {
   if (location.hostname !== "urcalab.com" || !AUTO_PATHS.includes(location.pathname)) return
@@ -39,32 +38,4 @@ export function loadAsk() {
     script.onerror = () => resolve()
     document.head.appendChild(script)
   })
-}
-
-export async function openAsk() {
-  await loadAsk()
-  const tryOpen = () => {
-    if (typeof window.VatioWidget?.open === "function") {
-      window.VatioWidget.open()
-      return true
-    }
-    if (typeof window.vatio?.open === "function") {
-      window.vatio.open()
-      return true
-    }
-    const launcher =
-      document.querySelector('[data-vatio-launcher], button[aria-label*="chat" i], button[aria-label*="Urcalab" i]') ||
-      [...document.querySelectorAll("iframe")].find((el) => /vatio/i.test(el.src || el.title || ""))
-    if (launcher instanceof HTMLElement) {
-      launcher.click()
-      return true
-    }
-    return false
-  }
-  if (tryOpen()) return
-  let attempts = 0
-  const timer = setInterval(() => {
-    attempts += 1
-    if (tryOpen() || attempts >= 20) clearInterval(timer)
-  }, 200)
 }

@@ -1,20 +1,19 @@
 /**
  * Single entry for every page of the Urcalab site (home, /proyectos/, project pages,
- * /contacto/, /como-trabajamos/, 404). Every page works fully without JS; this adds:
+ * /como-trabajamos/, 404). Every page works fully without JS; this adds:
  *   - Umami analytics (lazy, apex host only)
- *   - Vatio sales chat widget (lazy on commercial pages, or on demand via [data-open-chat])
+ *   - Vatio sales chat widget (lazy on commercial pages)
  *   - Interactive rubro chips ([data-wa-picker]) that tailor the WhatsApp prefilled message
- *   - Legacy anchors on the home: #clientes → /proyectos/, #contacto → /contacto/
+ *   - Legacy anchors on the home: #clientes → /proyectos/, #contacto → #empezar
  */
 
-import { openAsk, scheduleAsk } from "./ask.js"
+import { scheduleAsk } from "./ask.js"
 import { scheduleUmami, track } from "./umami.js"
 
 scheduleUmami()
 scheduleAsk()
 redirectLegacyAnchors()
 initWhatsappPickers()
-initChatTriggers()
 
 function redirectLegacyAnchors() {
   const body = document.body
@@ -59,14 +58,5 @@ function initWhatsappPickers() {
       const match = chips.find((chip) => chip.dataset.waRubro === initialRubro)
       if (match) selectChip(match)
     }
-  }
-}
-
-function initChatTriggers() {
-  for (const button of document.querySelectorAll("[data-open-chat]")) {
-    button.addEventListener("click", () => {
-      track("open_chat_click")
-      void openAsk()
-    })
   }
 }

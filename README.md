@@ -1,6 +1,6 @@
 # urcalab.com
 
-The static Urcalab site: landing, portfolio (`/proyectos/<slug>/`, one page per project), "Cómo trabajamos", contact form, Open Teleprompter. Vite + Handlebars, built to static HTML, served from Cloudflare Pages behind the `urcalab-apex` Worker (`urcalab.com/…`). Urcalab's app lives on `app.urcalab.com` (Wave's Rails). `urcalab.com` passes to it only what is not the site's: `/leads` (the contact form), payment webhooks and `/api` answer there, and the app's old page links redirect to `app.urcalab.com`.
+The static Urcalab site: landing, portfolio (`/proyectos/<slug>/`, one page per project), "Cómo trabajamos", Open Teleprompter. Every call to action opens WhatsApp; there is no contact page (`/contacto` redirects to the home's WhatsApp section). Vite + Handlebars, built to static HTML, served from Cloudflare Pages behind the `urcalab-apex` Worker (`urcalab.com/…`). Urcalab's app lives on `app.urcalab.com` (Wave's Rails). `urcalab.com` passes to it only what is not the site's: `/leads`, payment webhooks and `/api` answer there, and the app's old page links redirect to `app.urcalab.com`.
 
 Moved here from `wave/pages/urcalab` (2026-11-23). The build output was checked against the one Wave produced: same pages, same `knowledge.md`, same redirects.
 
@@ -13,8 +13,8 @@ npm run validate     # project YAMLs: schema, and tenant flags if ../wave/backen
 npm run build        # dist/ (runs validate first)
 ```
 
-- `urcalab/index.html`, `proyectos/`, `contacto/`, `como-trabajamos/`, `teleprompter/`: pages. `urcalab/present.js`: presenter for the collections (labels, cards, OG images, JSON-LD). `urcalab/modules.yml` and `urcalab/projects/<slug>.yml`: the data. `collections.config.js`: schema.
-- `urcalab/site.js` is the only JS entry (Umami, the "Pregúntale a Urcalab" chat, contact form).
+- `urcalab/index.html`, `proyectos/`, `como-trabajamos/`, `teleprompter/`: pages. `urcalab/present.js`: presenter for the collections (labels, cards, OG images, JSON-LD). `urcalab/modules.yml` and `urcalab/projects/<slug>.yml`: the data. `collections.config.js`: schema.
+- `urcalab/site.js` is the only JS entry (Umami, the "Pregúntale a Urcalab" chat, WhatsApp buttons).
 - The project close-out checklists live in the second brain (`~/urcalab/brain/playbooks/cerrar-proyecto.md`, `agregar-proyecto-al-portafolio.md`).
 - Tenant cross-check: `scripts/validate-projects.mjs` reads `~/urcalab/wave/backend/config/tenants` (or `WAVE_BACKEND_DIR`) to warn when a project lists a module whose flag is off for its tenant. In Cloudflare's build there is no Wave checkout, so only the schema runs.
 - Screenshots (`urcalab/screens/`) are captured from a local Wave with `scripts/capture-screens.mjs` of the `urcafit.com` repo; copy the results here.
