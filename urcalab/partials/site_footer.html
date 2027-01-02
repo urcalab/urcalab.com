@@ -5,14 +5,16 @@
         <p class="text-xs font-medium uppercase tracking-widest text-ink-muted">Urcalab</p>
         <ul class="mt-3 space-y-2">
           <li><a href="{{base}}/" class="text-ink transition hover:text-accent">Inicio</a></li>
-          <li><a href="{{base}}/proyectos/" class="text-ink transition hover:text-accent">Proyectos</a></li>
-          <li><a href="{{base}}/como-trabajamos/" class="text-ink transition hover:text-accent">Cómo trabajamos</a></li>
-          <li><a href="{{base}}/contacto/" class="text-ink transition hover:text-accent">Contacto</a></li>
-          <li><a href="https://app.urcalab.com/login" class="text-ink transition hover:text-accent">Acceso clientes</a></li>
+          <li><a href="{{base}}/proyectos/" class="text-ink transition hover:text-accent">Clientes</a></li>
+          <li><a href="{{base}}/#precios" class="text-ink transition hover:text-accent">Precios</a></li>
+          <li><a href="{{base}}/como-trabajamos/" class="text-ink transition hover:text-accent">Cómo trabajo</a></li>
+          <li><a href="{{base}}/#sobre-mi" class="text-ink transition hover:text-accent">Sobre mí</a></li>
+          <li><a href="{{base}}/contacto/" class="text-ink transition hover:text-accent">Pedir demo</a></li>
+          <li><a href="{{login_url}}" class="text-ink transition hover:text-accent" data-umami-event="footer_login">Acceso clientes</a></li>
         </ul>
       </div>
       <div>
-        <p class="text-xs font-medium uppercase tracking-widest text-ink-muted">Proyectos</p>
+        <p class="text-xs font-medium uppercase tracking-widest text-ink-muted">Clientes en producción</p>
         <ul class="mt-3 space-y-2">
           {{#each proyectos}}
           <li><a href="{{url}}" class="text-ink transition hover:text-accent">{{name}}</a></li>
@@ -20,25 +22,29 @@
         </ul>
       </div>
       <div>
-        <p class="text-xs font-medium uppercase tracking-widest text-ink-muted">Productos</p>
+        <p class="text-xs font-medium uppercase tracking-widest text-ink-muted">Contacto y recursos</p>
         <ul class="mt-3 space-y-2">
-          {{#each products}}
           <li>
-            <a href="{{url}}" class="font-medium text-ink transition hover:text-accent" {{#if external}}target="_blank" rel="noopener noreferrer"{{/if}}>{{name}}</a>
-            <span class="text-ink-muted"> — {{kicker}}</span>
-          </li>
-          {{/each}}
-          <li class="pt-2 text-ink-muted">
-            <a href="https://chao600.com" target="_blank" rel="noopener noreferrer" class="text-ink transition hover:text-accent">chao600.com</a>
-            ·
-            <a href="https://apps.apple.com/cl/app/chao-600/id6820609522" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 text-ink transition hover:text-accent" aria-label="Chao 600 en la App Store">
-              <img src="{{icons.apple}}" alt="" class="h-4 w-4" width="16" height="16" />App Store
+            <a href="{{whatsapp.home}}" target="_blank" rel="noopener noreferrer"
+              class="font-medium text-ink transition hover:text-accent" data-umami-event="footer_whatsapp">
+              WhatsApp {{whatsapp.display}}
             </a>
+            <span class="block text-xs text-ink-muted">Atiende mi agente de ventas 24/7</span>
+          </li>
+          <li>
+            <a href="{{demo_app_url}}" target="_blank" rel="noopener noreferrer"
+              class="text-ink transition hover:text-accent" data-umami-event="footer_demo">Probar la app en vivo ↗</a>
+          </li>
+          <li>
+            <a href="{{ivan_site_url}}" target="_blank" rel="noopener noreferrer"
+              class="text-ink transition hover:text-accent" data-umami-event="footer_ivanwolf">ivanwolf.dev — ensayos de Iván ↗</a>
+          </li>
+          <li>
+            <a href="{{base}}/teleprompter/" class="text-ink transition hover:text-accent">Open Teleprompter</a>
           </li>
         </ul>
       </div>
     </div>
-    <p class="mt-10 text-center font-heading text-sm font-bold text-ink">&copy; Urcalab 2024–{{year}}</p>
+    <p class="mt-10 text-center font-heading text-sm font-bold text-ink">&copy; Urcalab 2024–{{year}} · Iván Wolf</p>
   </div>
 </footer>

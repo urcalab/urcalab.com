@@ -1,0 +1,59 @@
+# Nave Studio (La Nave) — baños de hielo, Método Wim Hof y yoga (Las Condes). Solo datos públicos.
+slug: lanave
+name: Nave Studio
+client: Nave Studio (La Nave), Las Condes
+tagline: "App iOS y Android con su marca para un estudio de baños de hielo, Método Wim Hof y yoga, migrado desde BoxMagic."
+tenant: navestudio
+vertical: fitness
+product: urcalab
+status: live
+since: "2026-12"
+order: 10
+platforms: [ios, android, web]
+modules:
+  - identidad
+  - app_nativa
+  - push
+  - pagos
+  - pago_automatico
+  - landing
+  - agenda
+  - planes
+  - servicios
+  - congelamientos
+  - lista_espera
+  - coaches
+  - rachas
+  - cupones
+  - meta_tracking
+  - tienda
+  - eventos
+  - classpass
+  - asistente_ia_admin
+  - importacion_boxmagic
+  - api
+keywords: [baños de hielo, wim hof, yoga, criomedicina, estudio, bienestar, las condes, boxmagic, membresias, eventos, classpass]
+links:
+  web: https://navestudio.urcafit.com
+  app_store: https://apps.apple.com/cl/app/nave-studio/id6844366692
+  play: https://play.google.com/store/apps/details?id=com.urcalab.lanave
+  instagram: https://www.instagram.com/nave.icestudio
+brand:
+  logo: logos/lanave.webp
+  icon: logos/lanave-icon.webp
+story:
+  problem: >-
+    Un estudio de baños de hielo, Método Wim Hof y yoga en Las Condes que operaba con BoxMagic y
+    necesitaba su propia app, membresías con renovación automática, venta de bonos, pases de
+    invitado, giftcards, productos y eventos en un solo lugar, conectado además a su web propia.
+  solution: >-
+    Migré su historial de alumnos, membresías, pagos y reservas desde BoxMagic y publiqué su app
+    propia en App Store y Google Play: agenda con opción de agua fría, planes mensuales y anuales
+    con cobro automático, cupones, regalos canjeables, tienda de productos, ClassPass, medición con
+    Meta y conexión directa con Claude para que su dueño opere y ajuste pantallas conversando.
+  result: >-
+    En producción desde diciembre de 2026 con sus apps publicadas en ambas tiendas. Su dueño opera
+    el estudio y hace mejoras directo desde su asistente de IA, y su sitio web consume horarios,
+    planes y links de pago desde la plataforma.
+highlights: ["Migrado desde BoxMagic", "Apps en App Store y Google Play", "Operado con Claude y ChatGPT", "Checkout con medición de Meta"]
+screens: []

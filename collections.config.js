@@ -21,8 +21,8 @@
  *     schema      small declarative check: required / types / enums / patterns / refs
  *                 (dot paths; `refs` says the values must be slugs of another collection)
  */
-const VERTICALS = ["fitness", "comunidad", "salud", "comercio", "saas", "propio"]
-const PRODUCTS = ["urcafit", "wave", "vatio", "custom", "own"]
+const VERTICALS = ["fitness", "salones", "salud", "comunidad", "comercio", "saas", "propio"]
+const PRODUCTS = ["urcalab", "urcafit", "wave", "vatio", "custom", "own"]
 
 export default {
   urcalab: {

@@ -5,8 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0057FF" />
-  {{> seo_meta seo_title="Contacto — Urcalab" seo_description="Cuéntanos tu negocio y cómo atiendes hoy. Te decimos qué haría un agente de IA, qué ya existe, qué sería desarrollo nuevo y cuánto tarda." og_image=page_meta.contacto.og_image canonical_url=page_meta.contacto.canonical_url og_type="website"}}
-  <title>Contacto — Urcalab</title>
+  {{> seo_meta seo_title="Pedir demo — Urcalab" seo_description="Escríbeme por WhatsApp y te armo una demo con la marca, horarios y precios reales de tu negocio en horas. Desde $150.000 + IVA al mes, sin permanencia." og_image=page_meta.contacto.og_image canonical_url=page_meta.contacto.canonical_url og_type="website"}}
+  <title>Pedir demo — Urcalab</title>
   <link rel="icon" href="../brand/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="preconnect" href="https://urcalab-com.pages.dev" crossorigin />
   <link rel="preload" href="../fonts/courier-prime-700-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -24,105 +24,82 @@
         <nav aria-label="Migas de pan" class="text-sm text-ink-muted">
           <a href="{{base}}/" class="underline-offset-4 hover:text-accent hover:underline">Inicio</a>
           <span aria-hidden="true"> / </span>
-          <span>Contacto</span>
+          <span>Pedir demo</span>
         </nav>
-        <h1 class="font-heading mt-8 max-w-3xl text-4xl font-bold tracking-tight text-ink md:text-5xl">Cuéntanos tu proyecto</h1>
+        <h1 class="font-heading mt-8 max-w-3xl text-4xl font-bold tracking-tight text-ink md:text-5xl">
+          Pide tu demo por WhatsApp.
+        </h1>
         <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
-          Te respondemos a la brevedad con qué haría el agente en tu negocio, qué ya existe, qué sería desarrollo nuevo y cuánto tarda.
-          Sin compromiso y sin presupuesto a ciegas.
+          Sin formularios largos. Te atiende mi agente de ventas 24/7 en WhatsApp: te pide tu Instagram o web y qué
+          sistema usas hoy, deja registrado tu pedido y en horas te muestro una demo con tu negocio cargado.
         </p>
       </div>
     </section>
 
     <section class="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-      <form id="contact-form" class="space-y-6" novalidate data-lead-form data-source-default="urcalab_contacto">
-        <input type="hidden" name="source" value="urcalab_contacto" data-lead-source />
+      <div class="rounded-2xl border border-border bg-surface p-6 md:p-8" data-wa-picker
+        data-wa-number="{{whatsapp.number}}" data-wa-default="Hola, quiero pedir una demo de Urcalab para mi negocio.">
+        <p class="text-xs font-medium uppercase tracking-widest text-accent">Paso 1 · Elige tu rubro</p>
+        <h2 class="font-heading mt-2 text-2xl font-bold text-ink">¿Qué tipo de negocio tienes?</h2>
+        <p class="mt-2 text-sm text-ink-muted">
+          Toca una opción para abrir WhatsApp con el mensaje listo, o escribe directo.
+        </p>
 
-        <div class="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label for="name" class="block text-sm font-medium text-ink">Nombre</label>
-            <input type="text" id="name" name="name" required autocomplete="name" class="field" />
-          </div>
-          <div>
-            <label for="email" class="block text-sm font-medium text-ink">Email</label>
-            <input type="email" id="email" name="email" required autocomplete="email" class="field" />
-          </div>
-          <div>
-            <label for="phone" class="block text-sm font-medium text-ink">Teléfono <span class="text-ink-muted">(opcional)</span></label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" class="field" />
-          </div>
-          <div>
-            <label for="company" class="block text-sm font-medium text-ink">Negocio o empresa <span class="text-ink-muted">(opcional)</span></label>
-            <input type="text" id="company" name="company" autocomplete="organization" class="field" />
-          </div>
+        <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Elige tu rubro">
+          {{#each whatsapp_rubros}}
+          <button type="button" class="wa-chip" data-wa-rubro="{{value}}" data-wa-message="{{message}}" aria-pressed="false">
+            {{label}}
+          </button>
+          {{/each}}
         </div>
 
-        <div class="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label for="business_type" class="block text-sm font-medium text-ink">Tipo de negocio</label>
-            <select id="business_type" name="business_type" class="field" data-lead-vertical>
-              <option value="">Elige uno</option>
-              {{#each contact.business_types}}
-              <option value="{{value}}">{{label}}</option>
-              {{/each}}
-            </select>
-          </div>
-          <div>
-            <label for="size" class="block text-sm font-medium text-ink">Tamaño <span class="text-ink-muted">(aprox.)</span></label>
-            <select id="size" name="size" class="field">
-              <option value="">Elige uno</option>
-              {{#each contact.sizes}}
-              <option value="{{value}}">{{label}}</option>
-              {{/each}}
-            </select>
-          </div>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="{{whatsapp.contact}}" target="_blank" rel="noopener noreferrer" data-wa-link
+            class="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent px-7 py-4 text-sm font-medium text-accent-fg shadow-sm transition hover:opacity-90 sm:w-auto"
+            data-umami-event="contact_whatsapp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5 shrink-0" aria-hidden="true">
+              <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.86 9.86 0 0 0 4.73 1.2h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.8c2.16 0 4.19.84 5.72 2.37a8.05 8.05 0 0 1 2.37 5.73c0 4.47-3.64 8.1-8.11 8.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.17-3.07.8.82-3-.19-.31a8.04 8.04 0 0 1-1.24-4.29c0-4.47 3.64-8.1 8.11-8.1zm-2.67 4.27c-.14 0-.37.05-.56.26-.19.21-.74.72-.74 1.76s.76 2.04.86 2.18c.11.14 1.48 2.26 3.59 3.17.5.22.89.35 1.2.44.5.16.96.14 1.32.08.4-.06 1.24-.5 1.42-.99.17-.49.17-.9.12-.99-.05-.09-.19-.14-.4-.25-.21-.1-1.25-.62-1.44-.69-.19-.07-.33-.1-.47.11-.14.21-.54.68-.66.82-.12.14-.24.16-.45.05-.21-.1-.9-.33-1.71-1.05-.63-.56-1.06-1.26-1.18-1.47-.12-.21-.01-.32.09-.43.09-.09.21-.24.31-.36.1-.12.14-.21.21-.35.07-.14.03-.26-.02-.36-.05-.1-.47-1.14-.64-1.56-.17-.41-.34-.35-.47-.36-.12 0-.26-.01-.4-.01z" />
+            </svg>
+            <span>Abrir WhatsApp ({{whatsapp.display}})</span>
+          </a>
+          <button type="button" data-open-chat
+            class="w-full rounded-full border border-border bg-background px-6 py-4 text-sm font-medium text-ink transition hover:border-ink sm:w-auto"
+            data-umami-event="contact_open_chat">Hablar en el chat aquí</button>
         </div>
 
-        <fieldset class="fieldset-reset">
-          <legend class="text-sm font-medium text-ink">¿Qué necesitas?</legend>
-          <div class="mt-2 flex flex-wrap gap-2">
-            {{#each contact.needs}}
-            <label class="option-chip">
-              <input type="checkbox" name="needs" value="{{value}}" class="sr-only" />
-              <span>{{label}}</span>
-            </label>
-            {{/each}}
-          </div>
-        </fieldset>
+        <p class="mt-6 text-xs leading-relaxed text-ink-muted">
+          Precios referenciales: plataforma desde $150.000 + IVA al mes · puesta en marcha de tu app propia desde
+          $300.000 + IVA (una vez) · agente de WhatsApp opcional +$100.000 + IVA al mes.
+        </p>
+      </div>
 
-        <div>
-          <label for="message" class="block text-sm font-medium text-ink">Mensaje</label>
-          <textarea id="message" name="message" rows="6" class="field" data-lead-message
-            placeholder="Cómo opera hoy tu negocio, qué te gustaría que hiciera la app y cuándo quisieras partir."></textarea>
-        </div>
-
-        <div id="turnstile-widget" class="cf-turnstile" data-theme="auto" data-turnstile></div>
-
-        <p id="form-feedback" class="hidden text-sm" role="status" aria-live="polite" data-feedback></p>
-
-        <button type="submit" id="submit-button" data-submit
-          class="w-full rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-fg transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-          data-umami-event="lead_submit_click">
-          Enviar mensaje
-        </button>
-      </form>
-
-      <aside class="space-y-8">
+      <aside class="space-y-6">
         <div class="rounded-2xl border border-border bg-surface p-6">
-          <h2 class="font-heading text-lg font-bold text-ink">Qué pasa después</h2>
+          <h2 class="font-heading text-lg font-bold text-ink">Qué pasa cuando escribes</h2>
           <ol class="mt-4 space-y-3 text-sm text-ink-muted">
-            <li class="flex gap-3"><span class="font-heading font-bold text-accent">1</span>Leemos tu mensaje y revisamos qué proyectos se parecen al tuyo.</li>
-            <li class="flex gap-3"><span class="font-heading font-bold text-accent">2</span>Te proponemos el diagnóstico: una conversación corta y una mirada a cómo atiendes hoy.</li>
-            <li class="flex gap-3"><span class="font-heading font-bold text-accent">3</span>Sales con un alcance: qué ya existe, qué sería nuevo y cuánto tarda.</li>
+            <li class="flex gap-3">
+              <span class="font-heading font-bold text-accent">1</span>
+              <span>Mi agente de ventas te pide un par de datos: tu nombre, el Instagram o web de tu negocio y qué sistema usas hoy.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-heading font-bold text-accent">2</span>
+              <span>Guarda tu solicitud en mi sistema y me avisa para que revise tu caso directo.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-heading font-bold text-accent">3</span>
+              <span>En horas te muestro una demo cargada con tus horarios y precios reales, antes de comprometerte.</span>
+            </li>
           </ol>
         </div>
         <div class="rounded-2xl border border-border bg-background p-6">
-          <h2 class="font-heading text-lg font-bold text-ink">¿Prefieres ver ejemplos primero?</h2>
-          <p class="mt-2 text-sm text-ink-muted">Cada proyecto tiene su página: el punto de partida, lo que construimos y dónde está hoy.</p>
+          <h2 class="font-heading text-lg font-bold text-ink">Sin letra chica</h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            Sin permanencia. Tus clientes pagan directo a tus cuentas. Si algún día te vas, te entrego el respaldo de tu
+            web y tus datos. Tomo hasta 3 lanzamientos nuevos al mes.
+          </p>
           <a href="{{base}}/proyectos/" class="mt-4 inline-flex text-sm font-medium text-accent hover:underline"
-            data-umami-event="contact_projects">Ver proyectos →</a>
+            data-umami-event="contact_projects">Ver clientes en producción →</a>
         </div>
-        <!-- TODO(ivan): WhatsApp del estudio (link wa.me) cuando exista un número público. -->
       </aside>
     </section>
   </main>

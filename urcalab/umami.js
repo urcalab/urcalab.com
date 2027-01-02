@@ -1,5 +1,5 @@
 /**
- * Umami loader for the Urcalab site (site.js boots it on every page; lead-form.js calls track()).
+ * Umami loader for the Urcalab site (site.js boots it on every page and calls track()).
  * Click events use `data-umami-event` attributes in the HTML; `track()` is for events without a
  * click (lead_submit). The script loads lazily so it never competes with first paint.
  */

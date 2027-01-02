@@ -1,23 +1,24 @@
-# Casa Mandala — demo sobre Urcafit para la propuesta (Concón). Es un tenant de demostración
-# con el catálogo público del centro; no es un cliente en producción. Solo datos públicos.
+# Casa Mandala — estudio de pilates y yoga con dos sedes (Concón y Viña del Mar). Solo datos públicos.
 slug: casamandala
 name: Casa Mandala
-client: Casa Mandala, Concón
-# Una línea: qué es, para la tarjeta del portafolio y la portada de su página.
-tagline: "Demo para un centro de pilates y yoga en Concón, con su catálogo real de clases y planes."
+client: Casa Mandala, Concón y Viña del Mar
+tagline: "App \"Mi Casa Mandala\" para sus dos sedes de pilates y yoga: migración desde Fitco, boleta electrónica automática y ClassPass."
 tenant: casamandala
 vertical: fitness
-product: urcafit
-status: demo
-order: 50
+product: urcalab
+status: live
+since: "2026-12"
+order: 30
 platforms: [ios, android, web]
 modules:
   - identidad
   - app_nativa
   - push
   - pagos
+  - boleta_electronica
   - landing
   - agenda
+  - sedes
   - planes
   - servicios
   - congelamientos
@@ -25,32 +26,31 @@ modules:
   - coaches
   - convenios
   - rachas
-  - beneficios
-  - anuncios
-  - email_marketing
+  - classpass
+  - asistente_ia_admin
   - importacion_fitco
-flag_exceptions:
-  importacion_fitco: Viene de Fitco como Girls Lab; la importación es parte de la propuesta, el flag se enciende al migrar.
-keywords: [pilates, yoga, reformer, matwork, kinesiología, terapias, concón, movimiento consciente, estudio, planes flex]
-# TODO(ivan): ¿enlazar la demo (casamandala.urcafit.com)? Tiene datos de prueba; por ahora solo lo público.
+keywords: [pilates, yoga, reformer, matwork, kinesiología, concón, viña del mar, movimiento consciente, sedes, fitco, boleta electronica, classpass]
 links:
-  web: https://www.casamandala.cl
+  web: https://casamandala.urcafit.com
+  app_store: https://apps.apple.com/cl/app/mi-casa-mandala/id6823257683
+  play: https://play.google.com/store/apps/details?id=com.urcalab.casamandala
   instagram: https://www.instagram.com/casamandala.cl
 brand:
   logo: logos/casamandala.webp
 story:
   problem: >-
-    Centro de Pilates, Yoga y terapias en Concón, desde 2014, con 45 tramos semanales y más de 50
-    planes fijos y Flex por disciplina y duración, publicados en su web.
+    Un centro de pilates y yoga con trayectoria desde 2014 y dos sedes — Concón y Viña del Mar — que
+    usaba Fitco en una sede y necesitaba unificar ambas sedes, sus planes fijos y Flex, ClassPass y
+    la emisión de boletas bajo su propia marca.
   solution: >-
-    Demo sobre Urcafit con su catálogo real cargado desde la web pública — salas, servicios,
-    horario y planes — y la misma app de agenda, planes y recordatorios de vencimiento que usa
-    Girls Lab.
+    Migré sus socias, planes y reservas desde Fitco y publiqué "Mi Casa Mandala" en App Store y
+    Google Play: dos sedes en la misma app, reservas recurrentes, congelamiento por duración de plan,
+    puente automático con ClassPass, boleta electrónica automática por facturacion.cl en cada venta y
+    conexión con Claude y ChatGPT para el equipo.
   result: >-
-    Demo lista para la propuesta: tenant creado por API desde el catálogo público en horas, sin
-    desarrollo a medida.
-highlights: ["Demo con catálogo real", "Creado por API en horas", "Pilates, Yoga y terapias"]
-# Rails local con datos sembrados y modo privacidad (capture-screens.mjs --login, pages/AGENTS.md).
+    En producción desde diciembre de 2026 en ambas sedes, con sus apps publicadas en iOS y Android y
+    boleta electrónica emitiéndose sola en cada venta.
+highlights: ["Migrado desde Fitco", "Dos sedes en la misma app", "Boleta electrónica automática", "Integración con ClassPass"]
 screens:
   - screens/casamandala/app-home.webp
   - screens/casamandala/agenda.webp

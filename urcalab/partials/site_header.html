@@ -1,18 +1,24 @@
-<header class="border-b border-border bg-background">
+<header class="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
     <a href="{{base}}/" class="inline-flex items-center gap-2.5 text-ink transition hover:opacity-80" aria-label="Urcalab, inicio">
       <img src="{{logo_href}}" alt="" class="h-8 w-8 rounded-lg" width="32" height="32" decoding="async" />
+      <span class="hidden font-heading text-base font-bold tracking-tight sm:inline">urcalab</span>
     </a>
     <nav class="flex items-center gap-1 sm:gap-2" aria-label="Principal">
       <a href="{{base}}/proyectos/" class="nav-link"
-        {{#if (or (eq current_page "proyectos/index.html") (eq collection "proyectos"))}}aria-current="page"{{/if}}>Proyectos</a>
-      <a href="{{base}}/como-trabajamos/" class="nav-link hidden sm:inline-flex"
-        {{#if (eq current_page "como-trabajamos/index.html")}}aria-current="page"{{/if}}>Cómo trabajamos</a>
-      {{!-- Urcalab's own login (the app, on app.urcalab.com). Each client product has its own access. --}}
-      <a href="https://app.urcalab.com/login" class="nav-link hidden md:inline-flex" data-umami-event="nav_login">Acceso clientes</a>
-      <a href="{{base}}/contacto/"
-        class="ml-1 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition hover:opacity-90"
-        data-umami-event="nav_contact">Hablemos</a>
+        {{#if (or (eq current_page "proyectos/index.html") (eq collection "proyectos"))}}aria-current="page"{{/if}}>Clientes</a>
+      <a href="{{base}}/#precios" class="nav-link hidden sm:inline-flex">Precios</a>
+      <a href="{{base}}/como-trabajamos/" class="nav-link hidden md:inline-flex"
+        {{#if (eq current_page "como-trabajamos/index.html")}}aria-current="page"{{/if}}>Cómo trabajo</a>
+      <a href="{{login_url}}" class="nav-link hidden lg:inline-flex" data-umami-event="nav_login">Acceso clientes</a>
+      <a href="{{whatsapp.home}}" target="_blank" rel="noopener noreferrer"
+        class="ml-1 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition hover:opacity-90"
+        data-umami-event="nav_whatsapp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 shrink-0" aria-hidden="true">
+          <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.86 9.86 0 0 0 4.73 1.2h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.8c2.16 0 4.19.84 5.72 2.37a8.05 8.05 0 0 1 2.37 5.73c0 4.47-3.64 8.1-8.11 8.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.17-3.07.8.82-3-.19-.31a8.04 8.04 0 0 1-1.24-4.29c0-4.47 3.64-8.1 8.11-8.1zm-2.67 4.27c-.14 0-.37.05-.56.26-.19.21-.74.72-.74 1.76s.76 2.04.86 2.18c.11.14 1.48 2.26 3.59 3.17.5.22.89.35 1.2.44.5.16.96.14 1.32.08.4-.06 1.24-.5 1.42-.99.17-.49.17-.9.12-.99-.05-.09-.19-.14-.4-.25-.21-.1-1.25-.62-1.44-.69-.19-.07-.33-.1-.47.11-.14.21-.54.68-.66.82-.12.14-.24.16-.45.05-.21-.1-.9-.33-1.71-1.05-.63-.56-1.06-1.26-1.18-1.47-.12-.21-.01-.32.09-.43.09-.09.21-.24.31-.36.1-.12.14-.21.21-.35.07-.14.03-.26-.02-.36-.05-.1-.47-1.14-.64-1.56-.17-.41-.34-.35-.47-.36-.12 0-.26-.01-.4-.01z" />
+        </svg>
+        <span>Pedir demo</span>
+      </a>
     </nav>
   </div>
 </header>

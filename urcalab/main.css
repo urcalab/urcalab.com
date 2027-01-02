@@ -139,6 +139,22 @@
     @apply ring-2 ring-accent ring-offset-2 ring-offset-background;
   }
 
+  .wa-chip {
+    @apply inline-flex cursor-pointer select-none items-center rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-ink transition hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  .wa-chip[aria-pressed="true"] {
+    @apply border-accent bg-accent text-accent-fg;
+  }
+
+  details[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
   /*
     /teleprompter/: a drawing of the app (always dark, like the camera), with the script
     scrolling up. The text is written twice so the -50% loop is seamless.

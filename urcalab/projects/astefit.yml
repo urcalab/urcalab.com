@@ -1,0 +1,50 @@
+# Astefit — centro de kinesiología y entrenamiento (Viña del Mar). Solo datos públicos.
+slug: astefit
+name: Astefit
+client: Astefit, Viña del Mar
+tagline: "App iOS y Android más sitio web propio en astefit.com que su equipo edita y publica conversando con ChatGPT y Claude."
+tenant: astefit
+vertical: salud
+product: urcalab
+status: live
+since: "2026-12"
+order: 40
+platforms: [ios, android, web]
+modules:
+  - identidad
+  - app_nativa
+  - push
+  - pagos
+  - landing
+  - web_editable_ia
+  - agenda
+  - planes
+  - servicios
+  - congelamientos
+  - coaches
+  - rachas
+  - asistente_ia_admin
+keywords: [kinesiología, entrenamiento, rehabilitación, semipersonalizado, viña del mar, salud, longevidad, web propia, chatgpt, claude]
+links:
+  web: https://www.astefit.com
+  app_store: https://apps.apple.com/cl/app/astefit/id6848888000
+  play: https://play.google.com/store/apps/details?id=com.urcalab.astefit
+  instagram: https://www.instagram.com/astefitcl/
+brand:
+  logo: logos/astefit.webp
+  icon: logos/astefit-icon.webp
+story:
+  problem: >-
+    Un centro de kinesiología y entrenamiento en Viña del Mar que quería unir su sitio web comercial
+    en su propio dominio con una app nativa para sus alumnos — sin depender de terceros cada vez que
+    quisieran ajustar la portada, sus horarios o sus planes.
+  solution: >-
+    Publiqué su app propia en App Store y Google Play junto con su sitio web en www.astefit.com,
+    conectado a su panel de agenda, planes 1:1, 3:1, semipersonalizados y kinesiología. Su equipo
+    conecta ChatGPT o Claude y edita textos, perfiles, horarios y portada en minutos, viéndolo al
+    instante en la web y en las apps.
+  result: >-
+    Apps publicadas en App Store y Google Play y sitio en vivo en www.astefit.com. Su fundador ya
+    rediseñó y publicó cambios de su propia portada y app directo desde su asistente de IA.
+highlights: ["Apps en App Store y Google Play", "Web propia en astefit.com", "Editable con ChatGPT y Claude", "Kinesiología y entrenamiento"]
+screens: []

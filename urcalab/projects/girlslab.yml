@@ -2,21 +2,20 @@
 slug: girlslab
 name: Girls Lab
 client: Girls Lab, Reñaca
-# Una línea: qué es, para la tarjeta del portafolio y la portada de su página.
-tagline: "App con su marca para un gimnasio boutique de mujeres en Reñaca: agenda, planes y agente de WhatsApp."
-# Tenant Wave que valida los módulos (backend/config/tenants/<tenant>/config.yml).
+tagline: "App iOS y Android con su marca para un gimnasio boutique de mujeres en Reñaca: agenda, pago automático y agente de WhatsApp."
 tenant: girlslab
 vertical: fitness
-product: urcafit
+product: urcalab
 status: live
-since: 2026-03
-order: 10
+since: "2026-03"
+order: 20
 platforms: [ios, android, web, whatsapp]
 modules:
   - identidad
   - app_nativa
   - push
   - pagos
+  - pago_automatico
   - landing
   - agenda
   - planes
@@ -32,31 +31,27 @@ modules:
   - email_marketing
   - agente_ia
   - agente_whatsapp
+  - asistente_ia_admin
   - importacion_fitco
-# Módulos que el validador no debe reclamar aunque su flag esté apagado en el tenant.
-flag_exceptions:
-  importacion_fitco: Migración única al partir; el flag de sincronización con Fitco quedó apagado después.
-keywords: [gimnasio, boutique, mujeres, entrenamiento, clases grupales, funcional, fitness, viña del mar, reñaca, socias]
+keywords: [gimnasio, boutique, mujeres, entrenamiento, clases grupales, funcional, fitness, viña del mar, reñaca, socias, fitco]
 links:
   web: https://girlslab.urcafit.com
   app_store: https://apps.apple.com/cl/app/girls-lab/id6760617247
   play: https://play.google.com/store/apps/details?id=com.urcalab.girlslab
   instagram: https://instagram.com/girlslabrenaca
 brand:
-  # "LAB" en negro: el original es blanco, para fondo negro.
   logo: logos/girlslab.webp
 story:
   problem: >-
     Un gimnasio boutique exclusivo para mujeres en Reñaca que llevaba sus clases, planes y cobros en
-    un software genérico de gimnasios que no era suyo ni se veía como su marca.
+    Fitco, un software genérico que no era suyo ni reflejaba su marca.
   solution: >-
-    App iOS y Android con su marca sobre Urcafit: agenda con lista de espera, planes y
-    congelamientos, autoagendado 1:1 con su coach, convenios con empresas, beneficios y anuncios;
-    más un agente de Vatio dentro de la app y en WhatsApp para dudas y seguimiento de clases de prueba.
+    Migré sus socias, planes y reservas desde Fitco y armé su app propia en App Store y Google Play:
+    agenda con reserva en un toque y lista de espera, autoagendado 1:1 con coach, pago automático con
+    Flow, promociones de campaña, progreso y rachas, conexión con Claude y ChatGPT para el equipo y
+    un agente de IA en WhatsApp y dentro de la app.
   result: >-
-    Socias, planes y reservas migrados desde Fitco; la operación diaria del equipo y las reservas
-    de las socias pasan por la app.
-highlights: ["App en tiendas", "Agente de WhatsApp", "Autoagendado 1:1", "Migración desde Fitco"]
-# Panel con el tema real y personas sembradas, modo privacidad (capture-screens.mjs --login).
-# Sin pantallas de agenda: mostrarían clases y coaches inventadas como si fueran las suyas.
+    En producción desde marzo de 2026. Toda la operación diaria, las reservas, las renovaciones y el
+    soporte inicial de sus socias pasan por su propia app y su agente.
+highlights: ["Migrado desde Fitco", "Agente de IA en WhatsApp y app", "Pago automático con Flow", "Operado con Claude y ChatGPT"]
 screens: [screens/girlslab/operador-socias.webp]

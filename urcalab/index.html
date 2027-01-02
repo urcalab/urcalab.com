@@ -5,8 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0057FF" />
-  {{> seo_meta seo_title="Urcalab — tu negocio, atendido por IA" seo_description="Urcalab construye y opera agentes de IA que venden, agendan y cobran por WhatsApp, en tu web y en tu app. Si tu negocio no tiene sistema, el agente viene con uno. Y si lo necesitas, también tu app con tu marca." og_image=page_meta.home.og_image canonical_url=page_meta.home.canonical_url og_type="website"}}
-  <title>Urcalab — tu negocio, atendido por IA</title>
+  {{> seo_meta seo_title="Urcalab — Tu app propia y tu negocio conectado a IA" seo_description="Armo y opero la app de tu negocio en App Store y Google Play, tu web en tu dominio editable con Claude y ChatGPT y tu agente de IA por WhatsApp. Desde $150.000 + IVA al mes, sin permanencia." og_image=page_meta.home.og_image canonical_url=page_meta.home.canonical_url og_type="website"}}
+  <title>Urcalab — Tu app propia y tu negocio conectado a IA</title>
   <link rel="icon" href="./brand/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png" />
   <link rel="preconnect" href="https://urcalab-com.pages.dev" crossorigin />
@@ -14,6 +14,7 @@
   <link rel="preload" href="./fonts/work-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/urcalab/main.css" />
   <script type="application/ld+json">{{json organization_json_ld}}</script>
+  <script type="application/ld+json">{{json faq_json_ld}}</script>
 </head>
 
 <body class="bg-background text-ink antialiased" data-page="home" data-redirect-clientes="{{base}}/proyectos/"
@@ -23,88 +24,315 @@
   <main>
     <!-- Hero -->
     <section class="border-b border-border bg-gradient-to-b from-accent-softer to-background">
-      <div class="mx-auto max-w-6xl px-6 py-20 text-center md:py-28">
-        <p class="text-sm font-medium uppercase tracking-widest text-ink-muted">Agentes de IA para empresas</p>
-        <h1 class="font-heading mx-auto mt-4 max-w-3xl text-4xl font-bold tracking-tight text-ink md:text-5xl">
-          Tu negocio, atendido por IA
+      <div class="mx-auto max-w-6xl px-6 py-16 text-center md:py-24">
+        <p class="text-xs font-medium uppercase tracking-widest text-accent">
+          Gimnasios · Pilates y yoga · Salud · Salones · Comunidades
+        </p>
+        <h1 class="font-heading mx-auto mt-5 max-w-4xl text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl md:text-6xl">
+          Tu propia app y tu negocio conectado a IA, andando en semanas.
         </h1>
         <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
-          Construimos y operamos agentes de IA que venden, agendan y cobran por WhatsApp. Si tu negocio no tiene
-          sistema, el agente viene con uno y lo manejas desde <strong class="font-medium text-ink">tu propio
-          WhatsApp</strong>. Y si lo necesitas, también tu app.
+          Armo y opero la app de tu negocio en <strong class="font-medium text-ink">App Store y Google Play</strong>,
+          tu sitio web en tu dominio y la conexión con <strong class="font-medium text-ink">Claude y ChatGPT</strong>
+          para operar y cambiar tu web conversando. Sin pagar meses de desarrollo ni verte igual a todos.
         </p>
         <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <a href="{{base}}/contacto/"
-            class="rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-fg transition hover:opacity-90"
-            data-umami-event="hero_contact">Hablemos</a>
-          <a href="#proyectos"
-            class="rounded-full border border-border bg-background px-6 py-3 text-sm font-medium text-ink transition hover:border-ink hover:bg-surface"
-            data-umami-event="hero_projects">Ver proyectos</a>
+          <a href="{{whatsapp.home}}" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-accent-fg shadow-sm transition hover:opacity-90"
+            data-umami-event="hero_whatsapp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 shrink-0" aria-hidden="true">
+              <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.86 9.86 0 0 0 4.73 1.2h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.8c2.16 0 4.19.84 5.72 2.37a8.05 8.05 0 0 1 2.37 5.73c0 4.47-3.64 8.1-8.11 8.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.17-3.07.8.82-3-.19-.31a8.04 8.04 0 0 1-1.24-4.29c0-4.47 3.64-8.1 8.11-8.1zm-2.67 4.27c-.14 0-.37.05-.56.26-.19.21-.74.72-.74 1.76s.76 2.04.86 2.18c.11.14 1.48 2.26 3.59 3.17.5.22.89.35 1.2.44.5.16.96.14 1.32.08.4-.06 1.24-.5 1.42-.99.17-.49.17-.9.12-.99-.05-.09-.19-.14-.4-.25-.21-.1-1.25-.62-1.44-.69-.19-.07-.33-.1-.47.11-.14.21-.54.68-.66.82-.12.14-.24.16-.45.05-.21-.1-.9-.33-1.71-1.05-.63-.56-1.06-1.26-1.18-1.47-.12-.21-.01-.32.09-.43.09-.09.21-.24.31-.36.1-.12.14-.21.21-.35.07-.14.03-.26-.02-.36-.05-.1-.47-1.14-.64-1.56-.17-.41-.34-.35-.47-.36-.12 0-.26-.01-.4-.01z" />
+            </svg>
+            <span>Pedir mi demo por WhatsApp</span>
+          </a>
+          <a href="{{demo_app_url}}" target="_blank" rel="noopener noreferrer"
+            class="rounded-full border border-border bg-background px-6 py-3.5 text-sm font-medium text-ink transition hover:border-ink hover:bg-surface"
+            data-umami-event="hero_demo">Probar la app en vivo ↗</a>
         </div>
-        <p class="mt-10 text-sm text-ink-muted">WhatsApp · Instagram · tu web · tu app</p>
+        <ul class="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-ink-muted">
+          <li>Ves tu demo con tu marca en horas</li>
+          <li class="hidden sm:inline" aria-hidden="true">·</li>
+          <li>Desde $150.000 + IVA al mes</li>
+          <li class="hidden sm:inline" aria-hidden="true">·</li>
+          <li>Sin permanencia</li>
+        </ul>
       </div>
     </section>
 
-    <!-- Qué hacemos -->
+    <!-- Prueba viva: negocios locales reales -->
+    <section class="border-b border-border bg-background">
+      <div class="mx-auto max-w-6xl px-6 py-10">
+        <p class="text-center text-xs font-medium uppercase tracking-widest text-ink-muted">
+          Negocios locales en Chile operando hoy con su propia marca
+        </p>
+        <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          {{#each proyectos}}
+          <li>
+            <a href="{{url}}"
+              class="flex h-16 items-center justify-center rounded-xl bg-plate px-4 ring-1 ring-border transition hover:ring-ink"
+              title="{{name}} — {{vertical_label}}"
+              data-umami-event="logo_strip_click" data-umami-event-slug="{{slug}}">
+              {{#if brand.logo_url}}
+              <img src="{{brand.logo_url}}" alt="{{name}}" class="max-h-9 w-auto max-w-full object-contain" loading="lazy" decoding="async" />
+              {{else}}
+              <span class="font-heading text-sm font-bold text-black">{{name}}</span>
+              {{/if}}
+            </a>
+          </li>
+          {{/each}}
+        </ul>
+      </div>
+    </section>
+
+    <!-- El contraste: antes vs. con Urcalab -->
     <section class="mx-auto max-w-6xl px-6 py-20">
       <div class="max-w-2xl">
-        <h2 class="font-heading text-2xl font-bold tracking-tight text-ink">Qué hacemos</h2>
+        <p class="text-xs font-medium uppercase tracking-widest text-accent">Por qué cambiarse</p>
+        <h2 class="font-heading mt-3 text-3xl font-bold tracking-tight text-ink">
+          Tu negocio crece, pero tu software sigue igual.
+        </h2>
         <p class="mt-3 text-ink-muted">
-          Un agente que conoce tu negocio y hace el trabajo, sobre plataformas propias que ya están en producción, con
-          la operación incluida.
+          Casi todos los negocios locales chocan con lo mismo: una app genérica donde tu marca desaparece, o meses
+          esperando a una agencia por cada cambio chico.
         </p>
       </div>
-      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <li class="rounded-2xl border border-border bg-surface p-6">
-          <h3 class="font-heading font-bold text-ink">Hace el trabajo, no solo responde</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-            Vende, reserva, cobra y hace seguimiento con las reglas de tu negocio, también de noche y los fines de
-            semana. Cuando no sabe algo, le pregunta a tu equipo por WhatsApp.
-          </p>
-        </li>
-        <li class="rounded-2xl border border-border bg-surface p-6">
-          <h3 class="font-heading font-bold text-ink">Con tu sistema, o con el nuestro</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-            Si ya tienes un sistema, el agente se conecta a él. Si no, viene con uno: productos, pedidos, agenda y
-            cobros, que manejas mandándole un mensaje.
-          </p>
-        </li>
-        <li class="rounded-2xl border border-border bg-surface p-6">
-          <h3 class="font-heading font-bold text-ink">Lo operamos contigo</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-            Miramos las conversaciones y corregimos lo que falla. Cada error que reporta tu equipo se vuelve una
-            prueba: un cambio que rompe algo que funcionaba no llega a tus clientes.
-          </p>
-        </li>
-      </ul>
-      <div class="mt-6 rounded-2xl border border-border bg-background p-6 shadow-sm md:flex md:items-center md:justify-between md:gap-8">
-        <div class="max-w-2xl">
-          <h3 class="font-heading font-bold text-ink">¿Tu negocio vive de clientes recurrentes?</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-            También publicamos tu app con tu marca en App Store y Google Play, conectada al mismo agente: agenda,
-            planes, pagos y la cuenta de cada persona.
-          </p>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-border bg-surface p-6 md:p-8">
+          <p class="font-heading text-sm font-bold uppercase tracking-wider text-ink-muted">Cómo opera la mayoría hoy</p>
+          <ul class="mt-5 space-y-3.5 text-sm leading-relaxed text-ink-muted">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 font-heading font-bold text-ink-muted" aria-hidden="true">×</span>
+              <span>Tus clientes entran a Fitco, BoxMagic o AgendaPro, junto a tu competencia y sin tu identidad.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 font-heading font-bold text-ink-muted" aria-hidden="true">×</span>
+              <span>Cada ajuste a tu sitio web, horarios o planes depende de alguien más o toma semanas.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 font-heading font-bold text-ink-muted" aria-hidden="true">×</span>
+              <span>Respondes las mismas preguntas por WhatsApp a mano y pierdes ventas de noche o el fin de semana.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 font-heading font-bold text-ink-muted" aria-hidden="true">×</span>
+              <span>Si quieres algo propio, una agencia te cobra millones y varios meses antes de ver algo en vivo.</span>
+            </li>
+          </ul>
         </div>
-        <a href="{{base}}/proyectos/" class="mt-4 inline-block shrink-0 text-sm font-medium text-accent hover:underline md:mt-0"
-          data-umami-event="home_apps_projects">Ver apps publicadas →</a>
+        <div class="rounded-2xl border-2 border-accent bg-background p-6 shadow-sm md:p-8">
+          <p class="font-heading text-sm font-bold uppercase tracking-wider text-accent">Con Urcalab</p>
+          <ul class="mt-5 space-y-3.5 text-sm leading-relaxed text-ink">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 font-heading font-bold text-accent" aria-hidden="true">✓</span>
+              <span>Tu propia app en App Store y Google Play, con tu nombre, tu ícono, tus colores y tu dominio.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 font-heading font-bold text-accent" aria-hidden="true">✓</span>
+              <span>Conectas Claude o ChatGPT y cambias tu web, armas horarios o sacas reportes conversando en minutos.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 font-heading font-bold text-accent" aria-hidden="true">✓</span>
+              <span>Tus clientes reservan, pagan directo a tus cuentas y reciben avisos en su teléfono sin planillas.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 font-heading font-bold text-accent" aria-hidden="true">✓</span>
+              <span>Te migro todo desde Fitco, BoxMagic o planillas y en horas ves tu demo andando antes de pagar.</span>
+            </li>
+          </ul>
+        </div>
       </div>
-      <p class="mt-8 text-sm text-ink-muted">
-        Productos propios:
-        <a href="https://urcafit.com" class="font-medium text-ink underline-offset-4 hover:text-accent hover:underline"
-          data-umami-event="product_open" data-umami-event-name="Urcafit">Urcafit</a> para gimnasios y estudios ·
-        <a href="https://vatio.ai" class="font-medium text-ink underline-offset-4 hover:text-accent hover:underline"
-          data-umami-event="product_open" data-umami-event-name="Vatio">Vatio</a>, la plataforma de nuestros agentes.
-      </p>
     </section>
 
-    <!-- Portafolio -->
-    <section id="proyectos" class="border-y border-border bg-surface">
+    <!-- Qué incluye (Value Stack) -->
+    <section class="border-y border-border bg-surface">
       <div class="mx-auto max-w-6xl px-6 py-20">
         <div class="max-w-2xl">
-          <h2 class="font-heading text-2xl font-bold tracking-tight text-ink">Proyectos</h2>
+          <p class="text-xs font-medium uppercase tracking-widest text-accent">Qué incluye</p>
+          <h2 class="font-heading mt-3 text-3xl font-bold tracking-tight text-ink">
+            Todo lo que necesitas para operar con tu propia marca.
+          </h2>
           <p class="mt-3 text-ink-muted">
-            Agentes y apps que construimos y operamos. Cada uno tiene su página con la historia completa.
+            No es "pagaste el software y chao". Es la plataforma completa más acompañamiento tecnológico continuo.
           </p>
+        </div>
+        <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <li class="rounded-2xl border border-border bg-background p-6">
+            <h3 class="font-heading font-bold text-ink">App propia en iOS y Android</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              Publicada en App Store y Google Play con tu marca y notificaciones push. Reservas de clases o citas sin
+              cuenta, planes, congelamientos, lista de espera y perfil de cada cliente.
+            </p>
+          </li>
+          <li class="rounded-2xl border border-border bg-background p-6">
+            <h3 class="font-heading font-bold text-ink">Web propia editable con Claude y ChatGPT</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              Tu sitio en tu dominio propio. Le pides cambios a Claude o ChatGPT — textos, fotos, horarios o portada — y
+              salen publicados en menos de un minuto, en la web y en tu app.
+            </p>
+          </li>
+          <li class="rounded-2xl border border-border bg-background p-6">
+            <h3 class="font-heading font-bold text-ink">Operación desde Claude y ChatGPT</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              Conecta tu negocio a tu asistente de IA para ver renovaciones por vencer, cargar horarios semanales, crear
+              planes o revisar pagos en español, con todo registrado en el historial.
+            </p>
+          </li>
+          <li class="rounded-2xl border border-border bg-background p-6">
+            <h3 class="font-heading font-bold text-ink">Migración hecha por mí</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              Traigo tus clientes, planes vigentes, sesiones ya usadas y reservas desde Fitco, BoxMagic o Excel. Tu
+              operación sigue normal hasta el día que decides abrir.
+            </p>
+          </li>
+          <li class="rounded-2xl border border-border bg-background p-6">
+            <h3 class="font-heading font-bold text-ink">Pagos directos a tu cuenta</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              Mercado Pago, Flow (incluido cobro mensual automático), transferencia o pago en el local. La plata va
+              directo a ti. Disponible boleta electrónica automática con facturacion.cl y puente con ClassPass.
+            </p>
+          </li>
+          <li class="rounded-2xl border border-border bg-background p-6">
+            <h3 class="font-heading font-bold text-ink">Operación y mejoras continuas</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              Hosting, monitoreo, respaldos diarios y actualizaciones en las tiendas. Lo que funciona bien en otros
+              negocios de tu rubro llega a tu app, y cada error reportado queda como prueba automática.
+            </p>
+          </li>
+        </ul>
+
+        <!-- Opcional: Agente WhatsApp + Dogfooding -->
+        <div class="mt-6 rounded-2xl border border-border bg-background p-6 shadow-sm md:flex md:items-center md:justify-between md:gap-8 md:p-8">
+          <div class="max-w-2xl">
+            <p class="text-xs font-medium uppercase tracking-widest text-accent">Opcional · cuando quieras</p>
+            <h3 class="font-heading mt-2 text-xl font-bold text-ink">
+              Agente de IA 24/7 por WhatsApp, Instagram y tu app
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              Responde con tus precios y reglas reales, agenda clases de prueba o citas, manda links de pago y deriva a
+              tu equipo lo que no sabe. Sin costo de implementación. Es el mismo tipo de agente que te atiende cuando me
+              escribes por WhatsApp.
+            </p>
+          </div>
+          <a href="{{whatsapp.home}}" target="_blank" rel="noopener noreferrer"
+            class="mt-5 inline-flex shrink-0 items-center gap-2 rounded-full border border-ink px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-ink hover:text-background md:mt-0"
+            data-umami-event="addon_whatsapp">Pruébalo por WhatsApp →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Precios desde + Garantía + Escasez real -->
+    <section id="precios" class="scroll-mt-20 mx-auto max-w-6xl px-6 py-20">
+      <div class="max-w-2xl">
+        <p class="text-xs font-medium uppercase tracking-widest text-accent">Precios claros</p>
+        <h2 class="font-heading mt-3 text-3xl font-bold tracking-tight text-ink">
+          Sin cotizaciones eternas ni comisiones por venta.
+        </h2>
+        <p class="mt-3 text-ink-muted">
+          Tus clientes te pagan directo a tus cuentas. Tú solo pagas una mensualidad fija por tu plataforma y su
+          operación.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        <div class="flex flex-col rounded-2xl border-2 border-accent bg-background p-6 shadow-sm md:p-8">
+          <p class="text-xs font-medium uppercase tracking-widest text-accent">Plataforma mensual</p>
+          <p class="font-heading mt-4 text-3xl font-bold text-ink">Desde $150.000</p>
+          <p class="mt-1 text-sm text-ink-muted">+ IVA al mes</p>
+          <p class="mt-5 text-sm leading-relaxed text-ink-muted">
+            Tu app iOS, Android y web con tu marca, panel de operación, conexión a Claude y ChatGPT, sitio web editable,
+            hosting, respaldos diarios, actualizaciones y soporte continuo.
+          </p>
+          <ul class="mt-5 space-y-2 text-sm text-ink">
+            <li class="flex items-start gap-2"><span class="font-heading font-bold text-accent">✓</span>Sin comisión sobre tus ventas</li>
+            <li class="flex items-start gap-2"><span class="font-heading font-bold text-accent">✓</span>Mejoras del rubro incluidas</li>
+            <li class="flex items-start gap-2"><span class="font-heading font-bold text-accent">✓</span>Sin permanencia mínima</li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col rounded-2xl border border-border bg-surface p-6 md:p-8">
+          <p class="text-xs font-medium uppercase tracking-widest text-ink-muted">Puesta en marcha</p>
+          <p class="font-heading mt-4 text-3xl font-bold text-ink">Desde $300.000</p>
+          <p class="mt-1 text-sm text-ink-muted">+ IVA · pago único</p>
+          <p class="mt-5 text-sm leading-relaxed text-ink-muted">
+            Dejo tu negocio andando de punta a punta: tu marca, migración desde Fitco, BoxMagic o planillas, conexión de
+            pagos y publicación de tu app propia en App Store y Google Play.
+          </p>
+          <ul class="mt-5 space-y-2 text-sm text-ink">
+            <li class="flex items-start gap-2"><span class="font-heading font-bold text-accent">✓</span>Demo gratis antes de pagar</li>
+            <li class="flex items-start gap-2"><span class="font-heading font-bold text-accent">✓</span>Web operativa en días</li>
+            <li class="flex items-start gap-2"><span class="font-heading font-bold text-accent">✓</span>Apps publicadas en ≈ 30 días</li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col rounded-2xl border border-border bg-surface p-6 md:p-8">
+          <p class="text-xs font-medium uppercase tracking-widest text-ink-muted">Adicional opcional</p>
+          <p class="font-heading mt-4 text-3xl font-bold text-ink">+$100.000</p>
+          <p class="mt-1 text-sm text-ink-muted">+ IVA al mes · sin costo de implementación</p>
+          <p class="mt-5 text-sm leading-relaxed text-ink-muted">
+            Agente de IA conectado a tu WhatsApp, Instagram y app. Responde dudas con tus reglas, agenda pruebas, envía
+            links de pago y deriva a una persona cuando hace falta.
+          </p>
+          <ul class="mt-5 space-y-2 text-sm text-ink">
+            <li class="flex items-start gap-2"><span class="font-heading font-bold text-accent">✓</span>Parte solo con la app si prefieres</li>
+            <li class="flex items-start gap-2"><span class="font-heading font-bold text-accent">✓</span>Tu equipo lo prueba en ≈ 2 semanas</li>
+            <li class="flex items-start gap-2"><span class="font-heading font-bold text-accent">✓</span>No inventa: lo que no sabe, lo deriva</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Garantía + escasez real -->
+      <div class="mt-8 rounded-2xl border border-border bg-surface p-6 md:p-8">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p class="font-heading text-sm font-bold text-ink">Demo antes de pagar</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+              Primero ves tu negocio cargado con tus horarios y precios reales. Recién ahí decides si partimos.
+            </p>
+          </div>
+          <div>
+            <p class="font-heading text-sm font-bold text-ink">Sin permanencia</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+              No amarro a ningún negocio por contrato largo. Te quedas mientras la plataforma te genere valor.
+            </p>
+          </div>
+          <div>
+            <p class="font-heading text-sm font-bold text-ink">Tus datos son tuyos</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+              Si algún día te vas, te entrego el respaldo completo de tu web y toda la información de tus clientes.
+            </p>
+          </div>
+          <div>
+            <p class="font-heading text-sm font-bold text-ink">Hasta 3 lanzamientos al mes</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+              Trabajo solo con apoyo de agentes de IA, así que tomo hasta 3 negocios nuevos al mes para migrar bien cada uno.
+            </p>
+          </div>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+          <p class="text-sm text-ink-muted">
+            ¿Quieres confirmar si tu negocio calza en este valor y ver tu demo?
+          </p>
+          <a href="{{whatsapp.pricing}}" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-fg transition hover:opacity-90"
+            data-umami-event="pricing_whatsapp">Pedir mi demo por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portafolio: mejores clientes -->
+    <section id="proyectos" class="scroll-mt-20 border-y border-border bg-surface">
+      <div class="mx-auto max-w-6xl px-6 py-20">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-2xl">
+            <p class="text-xs font-medium uppercase tracking-widest text-accent">Clientes en producción</p>
+            <h2 class="font-heading mt-3 text-3xl font-bold tracking-tight text-ink">
+              Casos reales, funcionando hoy.
+            </h2>
+            <p class="mt-3 text-ink-muted">
+              Cada uno corre sobre la misma base, configurado con su marca, sus reglas y sus apps publicadas. Abre
+              cualquiera para ver de dónde venían, qué armé y dónde están hoy.
+            </p>
+          </div>
+          <a href="{{base}}/proyectos/" class="shrink-0 text-sm font-medium text-accent hover:underline">Ver todos los casos →</a>
         </div>
         <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {{#each proyectos}}
@@ -114,38 +342,158 @@
       </div>
     </section>
 
-    <!-- Cómo trabajamos -->
+    <!-- Para quién es / Para quién no es -->
     <section class="mx-auto max-w-6xl px-6 py-20">
-      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div class="max-w-2xl">
-          <h2 class="font-heading text-2xl font-bold tracking-tight text-ink">Cómo trabajamos</h2>
-          <p class="mt-3 text-ink-muted">Cuatro pasos con tiempos reales. Sin sorpresas.</p>
-        </div>
-        <a href="{{base}}/como-trabajamos/" class="text-sm font-medium text-accent hover:underline">Ver el proceso completo →</a>
+      <div class="max-w-2xl">
+        <p class="text-xs font-medium uppercase tracking-widest text-accent">Foco</p>
+        <h2 class="font-heading mt-3 text-3xl font-bold tracking-tight text-ink">
+          Para quién es Urcalab, y para quién no.
+        </h2>
       </div>
-      <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {{#each steps}}
-        <li class="rounded-2xl border border-border bg-surface p-6">
-          <p class="font-heading text-sm font-bold text-accent">{{n}} · {{time}}</p>
-          <h3 class="font-heading mt-2 font-bold text-ink">{{title}}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{text}}</p>
-        </li>
-        {{/each}}
-      </ol>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-border bg-surface p-6 md:p-8">
+          <h3 class="font-heading text-lg font-bold text-ink">Sí es para ti si...</h3>
+          <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink">
+            <li class="flex items-start gap-3"><span class="font-heading font-bold text-accent">✓</span>Tienes un gimnasio, estudio de pilates o yoga, box o centro de kinesiología y entrenamiento.</li>
+            <li class="flex items-start gap-3"><span class="font-heading font-bold text-accent">✓</span>Tienes una barbería, salón de belleza o servicio presencial con horas reservables.</li>
+            <li class="flex items-start gap-3"><span class="font-heading font-bold text-accent">✓</span>Llevas una comunidad con membresía, eventos, beneficios o contenido.</li>
+            <li class="flex items-start gap-3"><span class="font-heading font-bold text-accent">✓</span>Quieres salir de Fitco, BoxMagic, AgendaPro o planillas y tener tu marca propia andando rápido.</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-border bg-background p-6 md:p-8">
+          <h3 class="font-heading text-lg font-bold text-ink">No es para ti si...</h3>
+          <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-muted">
+            <li class="flex items-start gap-3"><span class="font-heading font-bold text-ink-muted">×</span>Buscas desarrollar desde cero un marketplace, una red social o una startup fuera de negocios locales.</li>
+            <li class="flex items-start gap-3"><span class="font-heading font-bold text-ink-muted">×</span>Solo necesitas una página informativa estática sin reservas, planes, clientes ni operación.</li>
+            <li class="flex items-start gap-3"><span class="font-heading font-bold text-ink-muted">×</span>Necesitas una agencia grande con ejecutivos de cuenta: aquí hablas y trabajas directo conmigo.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <!-- Contacto -->
-    <section id="contacto" class="border-t border-border bg-surface">
-      <div class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between">
-        <div class="max-w-xl">
-          <h2 class="font-heading text-2xl font-bold tracking-tight text-ink">Cuéntanos tu proyecto</h2>
-          <p class="mt-2 text-ink-muted">
-            Te respondemos a la brevedad con qué haría el agente en tu negocio, qué ya existe y cuánto tarda.
-          </p>
+    <!-- Cómo trabajo -->
+    <section id="proceso" class="scroll-mt-20 border-y border-border bg-surface">
+      <div class="mx-auto max-w-6xl px-6 py-20">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-2xl">
+            <p class="text-xs font-medium uppercase tracking-widest text-accent">Cómo trabajo</p>
+            <h2 class="font-heading mt-3 text-3xl font-bold tracking-tight text-ink">
+              Cuatro pasos con tiempos reales.
+            </h2>
+            <p class="mt-3 text-ink-muted">Semanas, no meses. Empiezas viendo tu negocio cargado antes de pagar.</p>
+          </div>
+          <a href="{{base}}/como-trabajamos/" class="shrink-0 text-sm font-medium text-accent hover:underline">Ver detalle completo →</a>
         </div>
-        <a href="{{base}}/contacto/"
-          class="rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-fg transition hover:opacity-90"
-          data-umami-event="home_contact">Escribirnos</a>
+        <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {{#each steps}}
+          <li class="rounded-2xl border border-border bg-background p-6">
+            <p class="font-heading text-sm font-bold text-accent">{{n}} · {{time}}</p>
+            <h3 class="font-heading mt-2 font-bold text-ink">{{title}}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{{text}}</p>
+          </li>
+          {{/each}}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Quién está detrás / Por qué Urcalab -->
+    <section id="sobre-mi" class="scroll-mt-20 mx-auto max-w-6xl px-6 py-20">
+      <div class="grid items-center gap-10 md:grid-cols-[220px_minmax(0,1fr)] md:gap-12">
+        <div class="mx-auto w-44 md:mx-0 md:w-full">
+          <img src="{{ivan_portrait_href}}" alt="Iván Wolf, fundador de Urcalab" width="400" height="400"
+            class="aspect-square w-full rounded-2xl border border-border object-cover shadow-sm" loading="lazy" decoding="async" />
+        </div>
+        <div class="max-w-2xl">
+          <p class="text-xs font-medium uppercase tracking-widest text-accent">Quién está detrás</p>
+          <h2 class="font-heading mt-3 text-3xl font-bold tracking-tight text-ink">
+            Soy Iván Wolf. Por qué armé Urcalab.
+          </h2>
+          <div class="mt-5 space-y-4 text-base leading-relaxed text-ink-muted">
+            <p>
+              Soy ingeniero y cofundador de <strong class="font-medium text-ink">Saludtech</strong>, una clínica digital
+              que creé en 2019 y hoy dirijo. Llevo años construyendo software que opera de verdad todos los días, con
+              agendas, pagos y pacientes reales.
+            </p>
+            <p>
+              Armé Urcalab porque veía siempre el mismo problema en negocios locales: o pagan un software genérico donde
+              su marca se pierde, o pagan meses de desarrollo a medida que después nadie mantiene.
+            </p>
+            <p>
+              Hoy llevo Urcalab solo, operada de punta a punta con agentes de IA. Eso cambia dos cosas para ti: hablas
+              directo con quien construye y opera tu plataforma, y las mejoras salen en días, no en meses. Todo lo que
+              construyo para un negocio queda disponible para los demás del mismo rubro.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+            <a href="{{ivan_site_url}}" target="_blank" rel="noopener noreferrer"
+              class="font-medium text-accent underline-offset-4 hover:underline"
+              data-umami-event="about_ivanwolf">Lee mis ensayos en ivanwolf.dev ↗</a>
+            <a href="{{base}}/como-trabajamos/" class="font-medium text-ink underline-offset-4 hover:text-accent hover:underline">
+              Cómo trabajo contigo →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section id="faq" class="scroll-mt-20 border-t border-border bg-surface">
+      <div class="mx-auto max-w-3xl px-6 py-20">
+        <p class="text-xs font-medium uppercase tracking-widest text-accent">Dudas frecuentes</p>
+        <h2 class="font-heading mt-3 text-3xl font-bold tracking-tight text-ink">Preguntas frecuentes</h2>
+        <div class="mt-8 divide-y divide-border border-y border-border">
+          {{#each faq}}
+          <details class="group py-5" id="faq-{{slug}}">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-heading text-base font-bold text-ink sm:text-lg">
+              <span>{{question}}</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                class="faq-chevron h-5 w-5 shrink-0 text-ink-muted transition-transform" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">{{answer}}</p>
+          </details>
+          {{/each}}
+        </div>
+      </div>
+    </section>
+
+    <!-- Cierre: Lead Magnet por WhatsApp (sin formulario largo ni email) -->
+    <section id="empezar" class="scroll-mt-20 border-t border-border bg-gradient-to-b from-accent-softer to-background">
+      <div class="mx-auto max-w-4xl px-6 py-20 text-center" data-wa-picker data-wa-number="{{whatsapp.number}}" data-wa-default="Hola, tengo un negocio y quiero ver una demo de Urcalab con mi marca.">
+        <p class="text-xs font-medium uppercase tracking-widest text-accent">Hasta 3 lanzamientos al mes · Demo sin costo</p>
+        <h2 class="font-heading mx-auto mt-3 max-w-2xl text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          Pide tu demo con tu marca por WhatsApp.
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
+          Elige tu rubro y escríbeme. Te atiende mi agente de ventas 24/7: te pide tu Instagram o web y qué usas hoy,
+          guarda tus datos y me deja todo listo para armarte tu demo en horas.
+        </p>
+
+        <div class="mt-8 flex flex-wrap justify-center gap-2" role="group" aria-label="Elige tu rubro">
+          {{#each whatsapp_rubros}}
+          <button type="button" class="wa-chip" data-wa-rubro="{{value}}" data-wa-message="{{message}}" aria-pressed="false">
+            {{label}}
+          </button>
+          {{/each}}
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a href="{{whatsapp.home}}" target="_blank" rel="noopener noreferrer" data-wa-link
+            class="inline-flex items-center gap-2.5 rounded-full bg-accent px-8 py-4 text-sm font-medium text-accent-fg shadow-sm transition hover:opacity-90"
+            data-umami-event="cta_bottom_whatsapp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5 shrink-0" aria-hidden="true">
+              <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.86 9.86 0 0 0 4.73 1.2h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.8c2.16 0 4.19.84 5.72 2.37a8.05 8.05 0 0 1 2.37 5.73c0 4.47-3.64 8.1-8.11 8.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.17-3.07.8.82-3-.19-.31a8.04 8.04 0 0 1-1.24-4.29c0-4.47 3.64-8.1 8.11-8.1zm-2.67 4.27c-.14 0-.37.05-.56.26-.19.21-.74.72-.74 1.76s.76 2.04.86 2.18c.11.14 1.48 2.26 3.59 3.17.5.22.89.35 1.2.44.5.16.96.14 1.32.08.4-.06 1.24-.5 1.42-.99.17-.49.17-.9.12-.99-.05-.09-.19-.14-.4-.25-.21-.1-1.25-.62-1.44-.69-.19-.07-.33-.1-.47.11-.14.21-.54.68-.66.82-.12.14-.24.16-.45.05-.21-.1-.9-.33-1.71-1.05-.63-.56-1.06-1.26-1.18-1.47-.12-.21-.01-.32.09-.43.09-.09.21-.24.31-.36.1-.12.14-.21.21-.35.07-.14.03-.26-.02-.36-.05-.1-.47-1.14-.64-1.56-.17-.41-.34-.35-.47-.36-.12 0-.26-.01-.4-.01z" />
+            </svg>
+            <span>Escribir por WhatsApp ({{whatsapp.display}})</span>
+          </a>
+          <button type="button" data-open-chat
+            class="rounded-full border border-border bg-background px-6 py-4 text-sm font-medium text-ink transition hover:border-ink hover:bg-surface"
+            data-umami-event="cta_bottom_chat">Hablar en el chat aquí</button>
+        </div>
+        <p class="mt-5 text-xs text-ink-muted">
+          Sin formulario eterno ni compromiso. Primero ves tu demo cargada con tus datos reales.
+        </p>
       </div>
     </section>
   </main>

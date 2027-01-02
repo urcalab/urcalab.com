@@ -1,0 +1,41 @@
+# HAZE by Steffan Miranda — salón de cabello y barba (Concón). Solo datos públicos.
+slug: haze
+name: HAZE
+client: HAZE by Steffan Miranda, Concón
+tagline: "Web propia en studiohaze.cl y reserva de horas sin crear cuenta para un salón de cabello y barba en Concón."
+tenant: haze
+vertical: salones
+product: urcalab
+status: live
+since: "2026-12"
+order: 60
+platforms: [ios, android, web]
+modules:
+  - identidad
+  - app_nativa
+  - landing
+  - web_editable_ia
+  - citas_sin_cuenta
+  - servicios
+  - asistente_ia_admin
+keywords: [barbería, salón de belleza, peluquería, cabello, barba, concón, agenda de horas, sobrecupos, sin cuenta, agendapro]
+links:
+  web: https://studiohaze.cl
+brand:
+  logo: logos/haze.webp
+  icon: logos/haze-icon.webp
+story:
+  problem: >-
+    Un salón de cabello y barba en Concón que quería salir de plataformas genéricas de reservas y
+    ofrecer una experiencia con su propia identidad: agendar rápido sin pedir cuentas, manejar
+    sobrecupos nocturnos con recargo y administrar su agenda sin paneles lentos.
+  solution: >-
+    Armé su web en studiohaze.cl y su app propia con reserva directa en segundos — el cliente elige
+    servicio, día y hora sin crear cuenta y recibe un enlace para mover o cancelar —, sobrecupos con
+    recargo a la vista, bloqueo de horarios y conexión con ChatGPT y Claude para manejar la agenda y
+    editar su sitio.
+  result: >-
+    Sitio en línea en studiohaze.cl recibiendo reservas directas con su propia marca, sin comisiones
+    por reserva y listo para sumar más profesionales.
+highlights: ["Reserva sin crear cuenta", "Sobrecupos con recargo a la vista", "Web propia en studiohaze.cl", "Operado con ChatGPT y Claude"]
+screens: []

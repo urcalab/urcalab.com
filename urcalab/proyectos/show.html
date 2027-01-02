@@ -20,7 +20,7 @@
     <section class="border-b border-border bg-gradient-to-b from-accent-softer to-background text-ink">
       <div class="mx-auto max-w-6xl px-6 py-14 md:py-20">
         <nav aria-label="Migas de pan" class="text-sm text-ink-muted">
-          <a href="{{base}}/proyectos/" class="underline-offset-4 hover:text-accent hover:underline">Proyectos</a>
+          <a href="{{base}}/proyectos/" class="underline-offset-4 hover:text-accent hover:underline">Clientes</a>
           <span aria-hidden="true"> / </span>
           <span>{{name}}</span>
         </nav>
@@ -34,7 +34,7 @@
           </div>
           <div class="min-w-0">
             <p class="text-xs font-medium uppercase tracking-widest text-ink-muted">
-              {{kicker}} · {{status_label}}
+              {{vertical_label}} · {{status_label}}
             </p>
             <h1 class="font-heading mt-2 text-4xl font-bold tracking-tight md:text-5xl">{{name}}</h1>
             <p class="mt-2 text-lg text-ink-muted">{{client}}</p>
@@ -79,7 +79,7 @@
           <p class="mt-3 text-base leading-relaxed text-ink-muted">{{story.problem}}</p>
         </div>
         <div>
-          <h2 class="font-heading text-xl font-bold text-ink">Lo que construimos</h2>
+          <h2 class="font-heading text-xl font-bold text-ink">Lo que armé</h2>
           <p class="mt-3 text-base leading-relaxed text-ink-muted">{{story.solution}}</p>
         </div>
         {{#if story.result}}
@@ -90,7 +90,7 @@
         {{/if}}
         {{#if testimonial.quote}}
         <figure class="rounded-2xl border border-border bg-surface p-6">
-          <blockquote class="font-heading text-lg text-ink">“{{testimonial.quote}}”</blockquote>
+          <blockquote class="font-heading text-lg text-ink">"{{testimonial.quote}}"</blockquote>
           {{#if testimonial.author}}<figcaption class="mt-3 text-sm text-ink-muted">— {{testimonial.author}}</figcaption>{{/if}}
         </figure>
         {{/if}}
@@ -134,8 +134,7 @@
         </div>
         {{/if}}
         <dl class="grid grid-cols-2 gap-x-4 gap-y-4 text-sm">
-          <div><dt class="text-xs uppercase tracking-widest text-ink-muted">Vertical</dt><dd class="mt-1 text-ink">{{vertical_label}}</dd></div>
-          <div><dt class="text-xs uppercase tracking-widest text-ink-muted">Producto</dt><dd class="mt-1 text-ink">{{product_label}}</dd></div>
+          <div><dt class="text-xs uppercase tracking-widest text-ink-muted">Rubro</dt><dd class="mt-1 text-ink">{{vertical_label}}</dd></div>
           <div><dt class="text-xs uppercase tracking-widest text-ink-muted">Estado</dt><dd class="mt-1 inline-flex items-center gap-1.5 text-ink"><span class="status-dot status-{{status}}" aria-hidden="true"></span>{{status_label}}</dd></div>
           <div><dt class="text-xs uppercase tracking-widest text-ink-muted">Plataformas</dt><dd class="mt-1 text-ink">{{platforms_text}}</dd></div>
           {{#if since_label}}
@@ -149,11 +148,11 @@
       <div class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between">
         <div class="max-w-xl">
           <h2 class="font-heading text-2xl font-bold tracking-tight text-ink">¿Quieres algo así para tu negocio?</h2>
-          <p class="mt-2 text-ink-muted">Cuéntanos qué necesitas. Te decimos qué ya existe, qué sería nuevo y cuánto tarda.</p>
+          <p class="mt-2 text-ink-muted">Mándame tu Instagram o web por WhatsApp y en horas te muestro una demo parecida con tu marca.</p>
         </div>
-        <a href="{{contact_url}}"
+        <a href="{{whatsapp_url}}" target="_blank" rel="noopener noreferrer"
           class="rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-fg transition hover:opacity-90"
-          data-umami-event="project_contact" data-umami-event-slug="{{slug}}">Hablemos</a>
+          data-umami-event="project_whatsapp" data-umami-event-slug="{{slug}}">Pedir demo por WhatsApp</a>
       </div>
     </section>
 
@@ -161,8 +160,8 @@
     <section class="border-t border-border">
       <div class="mx-auto max-w-6xl px-6 py-16">
         <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <h2 class="font-heading text-2xl font-bold tracking-tight text-ink">Otros proyectos</h2>
-          <a href="{{base}}/proyectos/" class="text-sm font-medium text-accent hover:underline">Ver todos los proyectos →</a>
+          <h2 class="font-heading text-2xl font-bold tracking-tight text-ink">Otros clientes</h2>
+          <a href="{{base}}/proyectos/" class="text-sm font-medium text-accent hover:underline">Ver todos los casos →</a>
         </div>
         <ul class="mt-8 grid gap-6 md:grid-cols-3">
           {{#each others}}

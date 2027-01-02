@@ -20,7 +20,11 @@ export default {
     "/soluciones/*": "/",
     "/modulos/*": "/proyectos/",
     "/acceso/*": "/login",
-    "/telemprompter/*": "/teleprompter/"
+    "/telemprompter/*": "/teleprompter/",
+    "/proyectos/chao600/*": "/proyectos/",
+    "/proyectos/centrodelduelobosques/*": "/proyectos/",
+    "/proyectos/vatio/*": "/proyectos/",
+    "/proyectos/wave-platform/*": "/proyectos/"
   },
   includeProducts: false
 }

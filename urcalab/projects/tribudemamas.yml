@@ -1,15 +1,13 @@
 # Tribu de Mamás — comunidad de madres (Concón y Viña del Mar). Solo datos públicos.
 slug: tribudemamas
 name: Tribu de Mamás
-client: Tribu de Mamás
-# Una línea: qué es, para la tarjeta del portafolio y la portada de su página.
-tagline: "App de membresía para una comunidad de madres: suscripción, eventos, cápsulas y beneficios."
+client: Tribu de Mamás, Concón y Viña del Mar
+tagline: "App iOS y Android de membresía para una comunidad de madres: suscripción mensual, eventos, cápsulas de video y beneficios."
 tenant: tribudemamas
 vertical: comunidad
-product: wave
+product: urcalab
 status: live
-# TODO(ivan): mes de salida a producción (since: AAAA-MM).
-order: 30
+order: 70
 platforms: [ios, android, web]
 modules:
   - identidad
@@ -23,7 +21,7 @@ modules:
   - anuncios
   - videos
   - familias
-keywords: [comunidad, mamás, maternidad, membresía, concón, viña del mar, cápsulas, eventos, perks, niños, crianza]
+keywords: [comunidad, mamás, maternidad, membresía, concón, viña del mar, cápsulas, eventos, beneficios, crianza]
 links:
   web: https://tribudemamas.urcalab.com
   app_store: https://apps.apple.com/cl/app/tribu-de-mam%C3%A1s/id6794151930
@@ -38,12 +36,11 @@ story:
     encuentros y beneficios, sin depender de grupos de WhatsApp ni de planillas para saber quién
     está al día.
   solution: >-
-    App con su identidad — tipografías propias y ornamentos florales — sobre Wave: suscripción
-    recurrente con Mercado Pago, eventos con inscripción, biblioteca de cápsulas, beneficios de
-    marcas aliadas y perfil con hijos.
-  # TODO(ivan): resultado público o aprobado por el cliente (sin cifras de miembras ni ingresos).
-  result: ""
-highlights: ["Suscripción mensual", "Eventos y cápsulas", "App en tiendas"]
-# Panel con el tema real y personas sembradas, modo privacidad (capture-screens.mjs --login).
-# Sin pantallas de contenido: mostrarían clases, eventos o productos inventados como si fueran suyos.
+    Armé su app propia en App Store y Google Play con su identidad — tipografías propias y
+    ornamentos en acuarela —: suscripción recurrente con Mercado Pago, eventos con inscripción,
+    biblioteca de cápsulas de video, beneficios de marcas aliadas y perfil familiar.
+  result: >-
+    En producción en iOS y Android, reuniendo suscripciones, contenido, eventos y beneficios de la
+    comunidad en su propia app.
+highlights: ["Apps en App Store y Google Play", "Suscripción mensual automática", "Eventos y cápsulas de video", "Beneficios de marcas aliadas"]
 screens: [screens/tribudemamas/operador-socias.webp]
